@@ -1,0 +1,5 @@
+{
+  "icon": "create_reborn:shaft",
+  "items": [ "create_reborn:shaft", "create_reborn:cogwheel", "create_reborn:creative_motor" ],
+  "title": "itemGroup.create_reborn.main"
+}

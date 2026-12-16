@@ -1,0 +1,76 @@
+{
+  "variants": {
+    "facing=down,speed=rev": {
+      "model": "create_reborn:block/creative_motor",
+      "x": 90
+    },
+    "facing=down,speed=stop": {
+      "model": "create_reborn:block/creative_motor",
+      "x": 90
+    },
+    "facing=down,speed=fwd": {
+      "model": "create_reborn:block/creative_motor",
+      "x": 90
+    },
+    "facing=up,speed=rev": {
+      "model": "create_reborn:block/creative_motor",
+      "x": 270
+    },
+    "facing=up,speed=stop": {
+      "model": "create_reborn:block/creative_motor",
+      "x": 270
+    },
+    "facing=up,speed=fwd": {
+      "model": "create_reborn:block/creative_motor",
+      "x": 270
+    },
+    "facing=north,speed=rev": {
+      "model": "create_reborn:block/creative_motor",
+      "y": 180
+    },
+    "facing=north,speed=stop": {
+      "model": "create_reborn:block/creative_motor",
+      "y": 180
+    },
+    "facing=north,speed=fwd": {
+      "model": "create_reborn:block/creative_motor",
+      "y": 180
+    },
+    "facing=south,speed=rev": {
+      "model": "create_reborn:block/creative_motor"
+    },
+    "facing=south,speed=stop": {
+      "model": "create_reborn:block/creative_motor"
+    },
+    "facing=south,speed=fwd": {
+      "model": "create_reborn:block/creative_motor"
+    },
+    "facing=west,speed=rev": {
+      "model": "create_reborn:block/creative_motor",
+      "y": 90
+    },
+    "facing=west,speed=stop": {
+      "model": "create_reborn:block/creative_motor",
+      "y": 90
+    },
+    "facing=west,speed=fwd": {
+      "model": "create_reborn:block/creative_motor",
+      "y": 90
+    },
+    "facing=east,speed=rev": {
+      "model": "create_reborn:block/creative_motor",
+      "y": 270
+    },
+    "facing=east,speed=stop": {
+      "model": "create_reborn:block/creative_motor",
+      "y": 270
+    },
+    "facing=east,speed=fwd": {
+      "model": "create_reborn:block/creative_motor",
+      "y": 270
+    },
+    "": {
+      "model": "create_reborn:block/creative_motor"
+    }
+  }
+}
