@@ -1,0 +1,124 @@
+{
+  "textures": {
+    "side": "create_reborn:block/fan_side",
+    "blades": "create_reborn:block/fan_blades"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "side"
+        },
+        "up": {
+          "texture": "side"
+        },
+        "north": {
+          "texture": "side"
+        },
+        "south": {
+          "texture": "side"
+        },
+        "west": {
+          "texture": "side"
+        },
+        "east": {
+          "texture": "side"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        15
+      ],
+      "to": [
+        14,
+        14,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "blades"
+        },
+        "north": {
+          "texture": "blades"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        7,
+        14
+      ],
+      "to": [
+        9,
+        9,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "blades"
+        },
+        "up": {
+          "texture": "blades"
+        },
+        "north": {
+          "texture": "blades"
+        },
+        "south": {
+          "texture": "blades"
+        },
+        "west": {
+          "texture": "blades"
+        },
+        "east": {
+          "texture": "blades"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        6,
+        0
+      ],
+      "to": [
+        10,
+        10,
+        1
+      ],
+      "faces": {
+        "down": {
+          "texture": "side"
+        },
+        "up": {
+          "texture": "side"
+        },
+        "north": {
+          "texture": "side"
+        },
+        "south": {
+          "texture": "side"
+        },
+        "west": {
+          "texture": "side"
+        },
+        "east": {
+          "texture": "side"
+        }
+      }
+    }
+  ]
+}

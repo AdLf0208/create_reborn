@@ -1,0 +1,103 @@
+{
+  "textures": {
+    "girder": "create_reborn:block/girder"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "girder"
+        },
+        "up": {
+          "texture": "girder"
+        },
+        "north": {
+          "texture": "girder"
+        },
+        "south": {
+          "texture": "girder"
+        },
+        "west": {
+          "texture": "girder"
+        },
+        "east": {
+          "texture": "girder"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        4,
+        6
+      ],
+      "to": [
+        16,
+        12,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "girder"
+        },
+        "up": {
+          "texture": "girder"
+        },
+        "north": {
+          "texture": "girder"
+        },
+        "south": {
+          "texture": "girder"
+        },
+        "west": {
+          "texture": "girder"
+        },
+        "east": {
+          "texture": "girder"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        4,
+        0
+      ],
+      "to": [
+        10,
+        12,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "girder"
+        },
+        "up": {
+          "texture": "girder"
+        },
+        "north": {
+          "texture": "girder"
+        },
+        "south": {
+          "texture": "girder"
+        },
+        "west": {
+          "texture": "girder"
+        },
+        "east": {
+          "texture": "girder"
+        }
+      }
+    }
+  ]
+}

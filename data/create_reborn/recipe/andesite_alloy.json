@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "BA", "AB" ],
+  "key": { "A": "minecraft:andesite", "B": "minecraft:iron_nugget" },
+  "result": { "id": "create_reborn:andesite_alloy", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

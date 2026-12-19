@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [ { "type": "minecraft:item", "name": "create_reborn:andesite_casing" } ],
+      "condition": { "type": "minecraft:survives_explosion" }
+    }
+  ]
+}

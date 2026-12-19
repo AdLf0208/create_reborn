@@ -1,0 +1,367 @@
+{
+  "variants": {
+    "axis=x,speed=rev,state=0,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=rev,state=0,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=rev,state=1,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=rev,state=1,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=rev,state=2,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=rev,state=2,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=rev,state=3,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=rev,state=3,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=rev,state=4,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=rev,state=4,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=rev,state=5,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=rev,state=5,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,state=0,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,state=0,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,state=1,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,state=1,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,state=2,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,state=2,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,state=3,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,state=3,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,state=4,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,state=4,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,state=5,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,state=5,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,state=0,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,state=0,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,state=1,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,state=1,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,state=2,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,state=2,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,state=3,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,state=3,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,state=4,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,state=4,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,state=5,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,state=5,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,speed=rev,state=0,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=rev,state=0,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=rev,state=1,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=rev,state=1,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=rev,state=2,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=rev,state=2,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=rev,state=3,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=rev,state=3,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=rev,state=4,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=rev,state=4,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=rev,state=5,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=rev,state=5,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,state=0,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,state=0,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,state=1,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,state=1,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,state=2,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,state=2,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,state=3,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,state=3,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,state=4,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,state=4,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,state=5,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,state=5,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,state=0,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,state=0,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,state=1,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,state=1,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,state=2,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,state=2,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,state=3,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,state=3,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,state=4,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,state=4,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,state=5,vertical=false": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,state=5,vertical=true": {
+      "model": "create_reborn:block/sequenced_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "": {
+      "model": "create_reborn:block/sequenced_gearshift"
+    }
+  }
+}

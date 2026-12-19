@@ -1,8 +1,8 @@
 id = "create_reborn"
 name = "Create Reborn"
-version = "0.1.0"
+version = "0.1.20"
 description = """Create Reborn for Horizon — a clean-room kinetic core. First slice: a creative
-motor driving a shaft line and a meshed cogwheel pair, with rotation propagated
+motor driving a shaft line and a meshed cogwheel pair, plus slice-2 transforms (clutch, gearshift, gearbox), with rotation propagated
 straight along coaxial shafts and reversed across a cog mesh. All textures,
 models and lang are regenerated procedurally from this port's own generator;
 zero bytes come from the upstream jar (upstream code is MIT, its assets are

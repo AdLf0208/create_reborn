@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "speed=rev": {
+      "model": "create_reborn:block/millstone"
+    },
+    "speed=stop": {
+      "model": "create_reborn:block/millstone"
+    },
+    "speed=fwd": {
+      "model": "create_reborn:block/millstone"
+    },
+    "": {
+      "model": "create_reborn:block/millstone"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "textures": {
+    "side": "create_reborn:block/gearshift_side",
+    "front": "create_reborn:block/gearshift_front",
+    "brass": "create_reborn:block/brass_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "side"
+        },
+        "up": {
+          "texture": "side"
+        },
+        "north": {
+          "texture": "side"
+        },
+        "south": {
+          "texture": "front"
+        },
+        "west": {
+          "texture": "side"
+        },
+        "east": {
+          "texture": "side"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        5
+      ],
+      "to": [
+        11,
+        11,
+        11
+      ],
+      "faces": {
+        "down": {
+          "texture": "brass"
+        },
+        "up": {
+          "texture": "brass"
+        },
+        "north": {
+          "texture": "brass"
+        },
+        "south": {
+          "texture": "brass"
+        },
+        "west": {
+          "texture": "brass"
+        },
+        "east": {
+          "texture": "brass"
+        }
+      }
+    }
+  ]
+}

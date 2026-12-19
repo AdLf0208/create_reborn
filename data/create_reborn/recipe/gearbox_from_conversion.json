@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [ "create_reborn:vertical_gearbox" ],
+  "result": { "id": "create_reborn:gearbox", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

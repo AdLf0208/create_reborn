@@ -1,0 +1,73 @@
+{
+  "textures": {
+    "side": "create_reborn:block/casing_side",
+    "shaft": "create_reborn:block/shaft_side",
+    "end": "create_reborn:block/shaft_end"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "end"
+        },
+        "up": {
+          "texture": "end"
+        },
+        "north": {
+          "texture": "shaft"
+        },
+        "south": {
+          "texture": "shaft"
+        },
+        "west": {
+          "texture": "shaft"
+        },
+        "east": {
+          "texture": "shaft"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        13,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "side"
+        },
+        "up": {
+          "texture": "side"
+        },
+        "north": {
+          "texture": "side"
+        },
+        "south": {
+          "texture": "side"
+        },
+        "west": {
+          "texture": "side"
+        },
+        "east": {
+          "texture": "side"
+        }
+      }
+    }
+  ]
+}

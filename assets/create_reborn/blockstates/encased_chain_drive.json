@@ -1,0 +1,319 @@
+{
+  "variants": {
+    "axis=x,axis_along_first=false,part=start,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=start,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=start,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=middle,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=middle,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=middle,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=end,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=end,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=end,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=none,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=none,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=none,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=start,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=start,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=start,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=middle,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=middle,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=middle,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=end,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=end,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=end,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=none,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=none,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=none,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,axis_along_first=false,part=start,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=false,part=start,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=false,part=start,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=false,part=middle,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=false,part=middle,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=false,part=middle,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=false,part=end,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=false,part=end,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=false,part=end,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=false,part=none,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=false,part=none,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=false,part=none,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=true,part=start,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=true,part=start,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=true,part=start,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=true,part=middle,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=true,part=middle,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=true,part=middle,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=true,part=end,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=true,part=end,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=true,part=end,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=true,part=none,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=true,part=none,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=y,axis_along_first=true,part=none,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive"
+    },
+    "axis=z,axis_along_first=false,part=start,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=start,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=start,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=middle,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=middle,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=middle,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=end,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=end,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=end,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=none,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=none,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=none,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=start,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=start,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=start,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=middle,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=middle,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=middle,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=end,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=end,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=end,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=none,speed=rev": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=none,speed=stop": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=none,speed=fwd": {
+      "model": "create_reborn:block/encased_chain_drive",
+      "x": 90,
+      "y": 180
+    },
+    "": {
+      "model": "create_reborn:block/encased_chain_drive"
+    }
+  }
+}

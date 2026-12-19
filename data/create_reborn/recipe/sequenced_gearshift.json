@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [ "create_reborn:brass_casing", "create_reborn:cogwheel", "create_reborn:electron_tube" ],
+  "result": { "id": "create_reborn:sequenced_gearshift", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

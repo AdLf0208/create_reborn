@@ -1,0 +1,73 @@
+{
+  "textures": {
+    "side": "create_reborn:block/shaft_side",
+    "end": "create_reborn:block/shaft_end",
+    "girder": "create_reborn:block/girder"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "end"
+        },
+        "up": {
+          "texture": "end"
+        },
+        "north": {
+          "texture": "side"
+        },
+        "south": {
+          "texture": "side"
+        },
+        "west": {
+          "texture": "side"
+        },
+        "east": {
+          "texture": "side"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ],
+      "faces": {
+        "down": {
+          "texture": "girder"
+        },
+        "up": {
+          "texture": "girder"
+        },
+        "north": {
+          "texture": "girder"
+        },
+        "south": {
+          "texture": "girder"
+        },
+        "west": {
+          "texture": "girder"
+        },
+        "east": {
+          "texture": "girder"
+        }
+      }
+    }
+  ]
+}

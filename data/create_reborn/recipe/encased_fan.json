@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "S", "A", "C" ],
+  "key": {
+    "S": "create_reborn:shaft",
+    "A": "create_reborn:andesite_casing",
+    "C": "create_reborn:cogwheel"
+  },
+  "result": { "id": "create_reborn:encased_fan", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

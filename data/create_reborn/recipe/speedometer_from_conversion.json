@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [ "create_reborn:stressometer" ],
+  "result": { "id": "create_reborn:speedometer", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

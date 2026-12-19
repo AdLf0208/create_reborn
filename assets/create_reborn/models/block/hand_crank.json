@@ -1,0 +1,137 @@
+{
+  "textures": {
+    "axis": "create_reborn:block/shaft_side",
+    "hub": "create_reborn:block/shaft_end",
+    "wood": "create_reborn:block/crank_wood"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        6,
+        0
+      ],
+      "to": [
+        10,
+        10,
+        5
+      ],
+      "faces": {
+        "down": {
+          "texture": "axis"
+        },
+        "up": {
+          "texture": "axis"
+        },
+        "north": {
+          "texture": "axis"
+        },
+        "south": {
+          "texture": "axis"
+        },
+        "west": {
+          "texture": "axis"
+        },
+        "east": {
+          "texture": "axis"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        5
+      ],
+      "to": [
+        11,
+        11,
+        9
+      ],
+      "faces": {
+        "down": {
+          "texture": "hub"
+        },
+        "up": {
+          "texture": "hub"
+        },
+        "north": {
+          "texture": "hub"
+        },
+        "south": {
+          "texture": "hub"
+        },
+        "west": {
+          "texture": "hub"
+        },
+        "east": {
+          "texture": "hub"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        6,
+        9
+      ],
+      "to": [
+        15,
+        10,
+        12
+      ],
+      "faces": {
+        "down": {
+          "texture": "wood"
+        },
+        "up": {
+          "texture": "wood"
+        },
+        "north": {
+          "texture": "wood"
+        },
+        "south": {
+          "texture": "wood"
+        },
+        "west": {
+          "texture": "wood"
+        },
+        "east": {
+          "texture": "wood"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        6,
+        12
+      ],
+      "to": [
+        15,
+        10,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "wood"
+        },
+        "up": {
+          "texture": "wood"
+        },
+        "north": {
+          "texture": "wood"
+        },
+        "south": {
+          "texture": "wood"
+        },
+        "west": {
+          "texture": "wood"
+        },
+        "east": {
+          "texture": "wood"
+        }
+      }
+    }
+  ]
+}

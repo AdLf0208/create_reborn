@@ -1,0 +1,145 @@
+{
+  "variants": {
+    "axis_along_first=false,facing=down,speed=rev": {
+      "model": "create_reborn:block/speedometer",
+      "x": 90
+    },
+    "axis_along_first=false,facing=down,speed=stop": {
+      "model": "create_reborn:block/speedometer",
+      "x": 90
+    },
+    "axis_along_first=false,facing=down,speed=fwd": {
+      "model": "create_reborn:block/speedometer",
+      "x": 90
+    },
+    "axis_along_first=false,facing=up,speed=rev": {
+      "model": "create_reborn:block/speedometer",
+      "x": 270
+    },
+    "axis_along_first=false,facing=up,speed=stop": {
+      "model": "create_reborn:block/speedometer",
+      "x": 270
+    },
+    "axis_along_first=false,facing=up,speed=fwd": {
+      "model": "create_reborn:block/speedometer",
+      "x": 270
+    },
+    "axis_along_first=false,facing=north,speed=rev": {
+      "model": "create_reborn:block/speedometer",
+      "y": 180
+    },
+    "axis_along_first=false,facing=north,speed=stop": {
+      "model": "create_reborn:block/speedometer",
+      "y": 180
+    },
+    "axis_along_first=false,facing=north,speed=fwd": {
+      "model": "create_reborn:block/speedometer",
+      "y": 180
+    },
+    "axis_along_first=false,facing=south,speed=rev": {
+      "model": "create_reborn:block/speedometer"
+    },
+    "axis_along_first=false,facing=south,speed=stop": {
+      "model": "create_reborn:block/speedometer"
+    },
+    "axis_along_first=false,facing=south,speed=fwd": {
+      "model": "create_reborn:block/speedometer"
+    },
+    "axis_along_first=false,facing=west,speed=rev": {
+      "model": "create_reborn:block/speedometer",
+      "y": 90
+    },
+    "axis_along_first=false,facing=west,speed=stop": {
+      "model": "create_reborn:block/speedometer",
+      "y": 90
+    },
+    "axis_along_first=false,facing=west,speed=fwd": {
+      "model": "create_reborn:block/speedometer",
+      "y": 90
+    },
+    "axis_along_first=false,facing=east,speed=rev": {
+      "model": "create_reborn:block/speedometer",
+      "y": 270
+    },
+    "axis_along_first=false,facing=east,speed=stop": {
+      "model": "create_reborn:block/speedometer",
+      "y": 270
+    },
+    "axis_along_first=false,facing=east,speed=fwd": {
+      "model": "create_reborn:block/speedometer",
+      "y": 270
+    },
+    "axis_along_first=true,facing=down,speed=rev": {
+      "model": "create_reborn:block/speedometer",
+      "x": 90
+    },
+    "axis_along_first=true,facing=down,speed=stop": {
+      "model": "create_reborn:block/speedometer",
+      "x": 90
+    },
+    "axis_along_first=true,facing=down,speed=fwd": {
+      "model": "create_reborn:block/speedometer",
+      "x": 90
+    },
+    "axis_along_first=true,facing=up,speed=rev": {
+      "model": "create_reborn:block/speedometer",
+      "x": 270
+    },
+    "axis_along_first=true,facing=up,speed=stop": {
+      "model": "create_reborn:block/speedometer",
+      "x": 270
+    },
+    "axis_along_first=true,facing=up,speed=fwd": {
+      "model": "create_reborn:block/speedometer",
+      "x": 270
+    },
+    "axis_along_first=true,facing=north,speed=rev": {
+      "model": "create_reborn:block/speedometer",
+      "y": 180
+    },
+    "axis_along_first=true,facing=north,speed=stop": {
+      "model": "create_reborn:block/speedometer",
+      "y": 180
+    },
+    "axis_along_first=true,facing=north,speed=fwd": {
+      "model": "create_reborn:block/speedometer",
+      "y": 180
+    },
+    "axis_along_first=true,facing=south,speed=rev": {
+      "model": "create_reborn:block/speedometer"
+    },
+    "axis_along_first=true,facing=south,speed=stop": {
+      "model": "create_reborn:block/speedometer"
+    },
+    "axis_along_first=true,facing=south,speed=fwd": {
+      "model": "create_reborn:block/speedometer"
+    },
+    "axis_along_first=true,facing=west,speed=rev": {
+      "model": "create_reborn:block/speedometer",
+      "y": 90
+    },
+    "axis_along_first=true,facing=west,speed=stop": {
+      "model": "create_reborn:block/speedometer",
+      "y": 90
+    },
+    "axis_along_first=true,facing=west,speed=fwd": {
+      "model": "create_reborn:block/speedometer",
+      "y": 90
+    },
+    "axis_along_first=true,facing=east,speed=rev": {
+      "model": "create_reborn:block/speedometer",
+      "y": 270
+    },
+    "axis_along_first=true,facing=east,speed=stop": {
+      "model": "create_reborn:block/speedometer",
+      "y": 270
+    },
+    "axis_along_first=true,facing=east,speed=fwd": {
+      "model": "create_reborn:block/speedometer",
+      "y": 270
+    },
+    "": {
+      "model": "create_reborn:block/speedometer"
+    }
+  }
+}

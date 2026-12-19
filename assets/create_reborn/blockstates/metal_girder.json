@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "bottom=false,top=false,x=false,z=false": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=false,top=false,x=false,z=true": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=false,top=false,x=true,z=false": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=false,top=false,x=true,z=true": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=false,top=true,x=false,z=false": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=false,top=true,x=false,z=true": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=false,top=true,x=true,z=false": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=false,top=true,x=true,z=true": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=true,top=false,x=false,z=false": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=true,top=false,x=false,z=true": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=true,top=false,x=true,z=false": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=true,top=false,x=true,z=true": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=true,top=true,x=false,z=false": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=true,top=true,x=false,z=true": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=true,top=true,x=true,z=false": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "bottom=true,top=true,x=true,z=true": {
+      "model": "create_reborn:block/metal_girder"
+    },
+    "": {
+      "model": "create_reborn:block/metal_girder"
+    }
+  }
+}

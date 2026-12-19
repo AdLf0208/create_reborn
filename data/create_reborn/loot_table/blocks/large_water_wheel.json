@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [ { "type": "minecraft:item", "name": "create_reborn:large_water_wheel" } ],
+      "condition": { "type": "minecraft:survives_explosion" }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "PPP", "  A" ],
+  "key": { "P": "minecraft:oak_planks", "A": "create_reborn:andesite_alloy" },
+  "result": { "id": "create_reborn:hand_crank", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

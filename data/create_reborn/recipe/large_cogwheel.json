@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [ "create_reborn:shaft", "minecraft:oak_planks", "minecraft:oak_planks" ],
+  "result": { "id": "create_reborn:large_cogwheel", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

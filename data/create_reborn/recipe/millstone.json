@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "C", "S", "I" ],
+  "key": {
+    "C": "create_reborn:cogwheel",
+    "S": "create_reborn:andesite_casing",
+    "I": "minecraft:stone"
+  },
+  "result": { "id": "create_reborn:millstone", "count": 1 },
+  "category": "misc",
+  "group": ""
+}
