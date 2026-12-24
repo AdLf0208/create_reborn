@@ -1,6 +1,6 @@
 id = "create_reborn"
 name = "Create Reborn"
-version = "0.1.40"
+version = "0.1.41"
 description = """Create Reborn for Horizon — a clean-room kinetic core. First slice: a creative
 motor driving a shaft line and a meshed cogwheel pair, plus slice-2 transforms (clutch, gearshift, gearbox), with rotation propagated
 straight along coaxial shafts and reversed across a cog mesh. All textures,

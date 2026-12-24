@@ -553,6 +553,15 @@ def main():
         [("create_reborn:encased_chain_drive", "left", ["100"]), ("create_reborn:electron_tube", "right", ["101"])],
         "create_reborn:adjustable_chain_gearshift",
     )
+    # Slice 42: the depot, the jar's shapeless andesite_alloy + andesite_casing
+    # (data/create/recipe/crafting/kinetics/depot.json).
+    shapeless_case(
+        "andesite_alloy + andesite_casing -> depot",
+        [("create_reborn:andesite_alloy", 1), ("create_reborn:andesite_casing", 1)],
+        [("create_reborn:andesite_alloy", "left", ["100"]),
+         ("create_reborn:andesite_casing", "right", ["101"])],
+        "create_reborn:depot",
+    )
     # Last, so the crafted item stays in the hotbar for the e2e placement leg
     # (take the result into hotbar slot 0, not the main inventory).
     shapeless_case(

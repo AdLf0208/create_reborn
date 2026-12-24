@@ -1859,6 +1859,43 @@ pub fn tick_fan(
     FanTick::Advanced
 }
 
+/// A depot's single held stack (item id, count).
+pub type DepotSlot = Option<(String, u32)>;
+
+/// Offers `incoming` to `slot`, up to `limit` items of one stack, returning
+/// what could not be inserted. A different item is refused entirely.
+///
+/// Jar ponder `create.ponder.depot.text_2`: "Right-Click to manually place or
+/// remove Items from it".
+pub fn depot_insert(
+    slot: &mut DepotSlot,
+    incoming: Option<&(String, u32)>,
+    limit: u32,
+) -> Option<(String, u32)> {
+    let (id, count) = incoming?;
+    if *count == 0 || limit == 0 {
+        return incoming.cloned();
+    }
+    match slot {
+        None => {
+            let taken = (*count).min(limit);
+            *slot = Some((id.clone(), taken));
+            (taken < *count).then(|| (id.clone(), *count - taken))
+        }
+        Some((held_id, held_count)) if held_id == id && *held_count < limit => {
+            let taken = (*count).min(limit - *held_count);
+            *held_count += taken;
+            (taken < *count).then(|| (id.clone(), *count - taken))
+        }
+        _ => incoming.cloned(),
+    }
+}
+
+/// Empties `slot` into the player's hand, returning the stack taken.
+pub fn depot_take(slot: &mut DepotSlot) -> Option<(String, u32)> {
+    slot.take()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -4633,5 +4670,43 @@ mod tests {
             shaft(3, Axis::X),
         ];
         assert_eq!(solve(&nodes), [MOTOR_RPM, MOTOR_RPM, MOTOR_RPM, 0]);
+    }
+
+    #[test]
+    fn a_depot_insert_fills_an_empty_slot() {
+        let mut slot: DepotSlot = None;
+        let offer = ("minecraft:andesite".to_owned(), 3);
+        assert_eq!(depot_insert(&mut slot, Some(&offer), 64), None);
+        assert_eq!(slot, Some(offer));
+    }
+
+    #[test]
+    fn a_depot_merges_the_same_item_up_to_the_stack_limit() {
+        let mut slot: DepotSlot = Some(("minecraft:andesite".to_owned(), 60));
+        let offer = ("minecraft:andesite".to_owned(), 10);
+        assert_eq!(
+            depot_insert(&mut slot, Some(&offer), 64),
+            Some(("minecraft:andesite".to_owned(), 6))
+        );
+        assert_eq!(slot, Some(("minecraft:andesite".to_owned(), 64)));
+    }
+
+    #[test]
+    fn a_depot_refuses_a_different_item_without_changing_its_slot() {
+        let mut slot: DepotSlot = Some(("minecraft:andesite".to_owned(), 2));
+        let offer = ("minecraft:stone".to_owned(), 1);
+        assert_eq!(depot_insert(&mut slot, Some(&offer), 64), Some(offer));
+        assert_eq!(slot, Some(("minecraft:andesite".to_owned(), 2)));
+    }
+
+    #[test]
+    fn an_empty_hand_takes_the_depot_stack_once() {
+        let mut slot: DepotSlot = Some(("minecraft:andesite".to_owned(), 4));
+        assert_eq!(
+            depot_take(&mut slot),
+            Some(("minecraft:andesite".to_owned(), 4))
+        );
+        assert_eq!(slot, None);
+        assert_eq!(depot_take(&mut slot), None);
     }
 }

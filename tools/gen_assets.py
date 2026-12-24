@@ -1164,6 +1164,50 @@ def drill_model():
     }
 
 
+def depot_side():
+    """Depot tray wall: andesite body with a dark rim, no jar bytes."""
+    px = blank(ANDESITE)
+    for y in range(16):
+        for x in range(16):
+            if y in (0, 15) or x in (0, 15):
+                px[y][x] = ANDESITE_DARK
+            elif y in (12, 13):
+                px[y][x] = BRASS_DARK
+    return px
+
+
+def depot_top():
+    """Depot tray surface: a recessed dark basin inside an andesite rim."""
+    px = blank(ANDESITE)
+    for y in range(16):
+        for x in range(16):
+            if x in (0, 15) or y in (0, 15):
+                px[y][x] = ANDESITE_DARK
+            elif 2 <= x <= 13 and 2 <= y <= 13:
+                px[y][x] = HUB if 4 <= x <= 11 and 4 <= y <= 11 else IRON_DARK
+    return px
+
+
+def depot_model():
+    """Low tray: a shallow base with raised rim posts, no jar bytes."""
+    return {
+        "textures": {
+            "side": "create_reborn:block/depot_side",
+            "top": "create_reborn:block/depot_top",
+        },
+        "elements": [
+            box([0, 0, 0], [16, 4, 16], {
+                "up": "top", "down": "side", "north": "side",
+                "south": "side", "west": "side", "east": "side",
+            }),
+            box([0, 4, 0], [16, 5, 2], all_faces("side")),
+            box([0, 4, 14], [16, 5, 16], all_faces("side")),
+            box([0, 4, 2], [2, 5, 14], all_faces("side")),
+            box([14, 4, 2], [16, 5, 14], all_faces("side")),
+        ],
+    }
+
+
 def deployer_side():
     """Deployer housing: iron frame with a brass arm rail, no jar bytes."""
     px = blank(IRON)
@@ -1671,6 +1715,14 @@ def generated_files():
         blockstates("mechanical_drill", combos, lambda c: FACING_ROT[dict(c)["facing"]]))
     put("items/mechanical_drill.json", {"model": {"type": "minecraft:model", "model": "create_reborn:block/mechanical_drill"}})
 
+    put("textures/block/depot_side.png", png_rgba(16, 16, depot_side()))
+    put("textures/block/depot_top.png", png_rgba(16, 16, depot_top()))
+    put("models/block/depot.json", depot_model())
+    put("blockstates/depot.json", {
+        "variants": {"": {"model": "create_reborn:block/depot"}}
+    })
+    put("items/depot.json", {"model": {"type": "minecraft:model", "model": "create_reborn:block/depot"}})
+
     put("textures/block/deployer_side.png", png_rgba(16, 16, deployer_side()))
     put("textures/block/deployer_hand.png", png_rgba(16, 16, deployer_hand()))
     put("models/block/deployer.json", deployer_model())
@@ -1725,6 +1777,7 @@ def generated_files():
         "block.create_reborn.mechanical_saw": "Mechanical Saw",
         "block.create_reborn.mechanical_drill": "Mechanical Drill",
         "block.create_reborn.deployer": "Deployer",
+        "block.create_reborn.depot": "Depot",
         "itemGroup.create_reborn.main": "Create Reborn",
     })
     return files

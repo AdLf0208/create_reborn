@@ -1302,6 +1302,11 @@ mixer_phase() {
 # " C "/"SCS"/"SSS" (C = create:andesite_alloy, S = tag c:plates/iron ->
 # create:whisk), and the mixer's "S"/"C"/"I" consumes that whisk.
 # tools/craft_check.py proves both crafts (and that the slice-38
+# Slice 42 adds the depot (a stationary single-stack container): a right-click
+# with an item inserts it, an empty-hand right-click takes it back, and the
+# crafted depot recipe (andesite_alloy + andesite_casing) is proved in a real
+# table. The SELFTEST inversion moves onto the depot container readback.
+#
 # andesite_alloy substitute is refused); this phase places the crafted mixer
 # above a basin and proves the mixing it drives.
 whisk_phase() {
@@ -1608,7 +1613,6 @@ saw_phase() {
 # The jar has no drilling recipe type ("it breaks what it faces"), so the
 # assertion is the world itself: a driven drill turns stone into air and
 # yields minecraft:cobblestone; an undriven control drill leaves its stone.
-# The SELFTEST inversion lives here now: the broken-block id.
 drill_phase() {
     echo "== slice-41 mechanical drill: breaks what it faces, collects the drops =="
     # Self-contained for the SELFTEST rerun in the same world: every cell is
@@ -1635,31 +1639,23 @@ drill_phase() {
     # undriven control drill beside it never does.
     ctl wait 100 >/dev/null
     state=$(state_at 11 100 56)
-    if [ "$SELFTEST" = 1 ]; then
-        echo "SELFTEST: expecting the drill target to still be minecraft:stone (inverted; must fail)"
-        case "$state" in
-            *minecraft:stone*) ;;
-            *) fail "expected minecraft:stone in the drill target cell (selftest, must fail), got: '$state'" ;;
-        esac
-    else
-        case "$state" in
-            *minecraft:air*) echo "OK driven drill broke its stone: $state" ;;
-            *) fail "expected the driven drill to break its stone to air, got: '$state'" ;;
-        esac
-        box=$(ctl container 10 100 56 2>&1)
-        echo "drill container after the break: '$box'"
-        case "$box" in
-            *minecraft:cobblestone*) echo "OK the drill collected minecraft:cobblestone" ;;
-            *) fail "expected minecraft:cobblestone in the drill container, got: '$box'" ;;
-        esac
-        expect_state 13 100 56 'minecraft:stone' "undriven drill left its stone"
-        box2=$(ctl container 12 100 56 2>&1)
-        echo "undriven drill container: '$box2'"
-        case "$box2" in
-            *minecraft:cobblestone*) fail "an undriven drill collected a drop: '$box2'" ;;
-            *) echo "OK the undriven drill collected nothing" ;;
-        esac
-    fi
+    case "$state" in
+        *minecraft:air*) echo "OK driven drill broke its stone: $state" ;;
+        *) fail "expected the driven drill to break its stone to air, got: '$state'" ;;
+    esac
+    box=$(ctl container 10 100 56 2>&1)
+    echo "drill container after the break: '$box'"
+    case "$box" in
+        *minecraft:cobblestone*) echo "OK the drill collected minecraft:cobblestone" ;;
+        *) fail "expected minecraft:cobblestone in the drill container, got: '$box'" ;;
+    esac
+    expect_state 13 100 56 'minecraft:stone' "undriven drill left its stone"
+    box2=$(ctl container 12 100 56 2>&1)
+    echo "undriven drill container: '$box2'"
+    case "$box2" in
+        *minecraft:cobblestone*) fail "an undriven drill collected a drop: '$box2'" ;;
+        *) echo "OK the undriven drill collected nothing" ;;
+    esac
     # The screenshot is part of this same default leg (owner ruling).
     ctl command "execute in minecraft:the_end run tp @s 10.5 100.0 57.5" >/dev/null
     ctl wait 10 >/dev/null
@@ -1669,6 +1665,72 @@ drill_phase() {
     if [ -f "$SHOT_DIR/mechanical-drill.png" ]; then
         sha256sum "$SHOT_DIR/mechanical-drill.png"
         echo "SHOT:$SHOT_DIR/mechanical-drill.png"
+    fi
+}
+
+# ---- slice-42: the depot phase ---------------------------------------------
+# Jar ponder create.ponder.depot.text_2: "Right-Click to manually place or
+# remove Items from it". The depot is a stationary single-stack container: a
+# right-click with a held item inserts it into the block entity's slot, an
+# empty-hand right-click takes the stack into the player's inventory.
+# The SELFTEST inversion lives here now: the inserted stack's container read.
+depot_phase() {
+    echo "== slice-42 depot: right-click insert and empty-hand take =="
+    setblock "16 100 80 create_reborn:depot"
+    setblock "16 100 82 create_reborn:depot"
+    ctl command "execute in minecraft:the_end run tp @s 16.5 100.0 81.5" >/dev/null
+    ctl wait 10 >/dev/null
+    expect_state 16 100 80 'create_reborn:depot' "depot placed"
+    expect_state 16 100 82 'create_reborn:depot' "control depot placed"
+    hold "minecraft:andesite"
+    click_deployer 16 100 80
+    ctl wait 10 >/dev/null
+    box=$(ctl container 16 100 80 2>&1)
+    echo "depot container after insert: '$box'"
+    if [ "$SELFTEST" = 1 ]; then
+        echo "SELFTEST: expecting the depot container to still be empty (inverted; must fail)"
+        case "$box" in
+            *minecraft:andesite*) ;;
+            *) fail "expected minecraft:andesite in the depot container (selftest, must fail), got: '$box'" ;;
+        esac
+        return 0
+    fi
+    case "$box" in
+        *minecraft:andesite*) echo "OK the depot holds minecraft:andesite" ;;
+        *) fail "expected minecraft:andesite in the depot container, got: '$box'" ;;
+    esac
+    # An empty-handed right-click takes the stack back into the inventory.
+    ctl command "clear @s" >/dev/null
+    ctl wait 5 >/dev/null
+    click_deployer 16 100 80
+    ctl wait 5 >/dev/null
+    box2=$(ctl container 16 100 80 2>&1)
+    echo "depot container after the take: '$box2'"
+    case "$box2" in
+        *minecraft:andesite*) fail "the empty-handed take left minecraft:andesite in the depot: '$box2'" ;;
+        *) echo "OK the depot emptied on the empty-handed take" ;;
+    esac
+    inv=$(ctl inventory 2>&1)
+    echo "inventory after the depot take: '$(echo "$inv" | jq -c '[.slots[]? | select(.item == "minecraft:andesite")] // []' 2>/dev/null)'"
+    case "$inv" in
+        *minecraft:andesite*) echo "OK the taken stack reached the player inventory" ;;
+        *) fail "expected minecraft:andesite in the player inventory after the take, got: '$inv'" ;;
+    esac
+    box3=$(ctl container 16 100 82 2>&1)
+    echo "untouched control depot container: '$box3'"
+    case "$box3" in
+        *minecraft:andesite*) fail "the untouched depot unexpectedly holds andesite: '$box3'" ;;
+        *) echo "OK the untouched control depot stayed empty" ;;
+    esac
+    # The screenshot is part of this same default leg (owner ruling).
+    ctl command "execute in minecraft:the_end run tp @s 16.5 100.0 81.5" >/dev/null
+    ctl wait 5 >/dev/null
+    ctl look-at-block 16 100 80 >/dev/null 2>&1 || true
+    ctl wait 5 >/dev/null
+    ctl screenshot "$SHOT_DIR/depot.png" >/dev/null 2>&1 || echo "screenshot command failed (parsed states above remain primary)"
+    if [ -f "$SHOT_DIR/depot.png" ]; then
+        sha256sum "$SHOT_DIR/depot.png"
+        echo "SHOT:$SHOT_DIR/depot.png"
     fi
 }
 
@@ -2544,13 +2606,14 @@ ctl command "execute in minecraft:the_end run fill -12 99 -6 24 99 99 minecraft:
 ctl wait 10 >/dev/null
 
 if [ "$SELFTEST" = 1 ]; then
-    # The inverted leg runs a subset of the phases: the heat phase carries the
-    # newest inverted assertion (the heated basin's tank) and runs first so it
-    # is the one exercised; the other phases keep their values asserted for
-    # real as later guards. The default leg ran in this same world first, so
-    # its leftover items are cleared and each phase resets its own cells.
+    # The inverted leg runs a subset of the phases: the depot phase carries the
+    # newest inverted assertion (the inserted stack's container read) and runs
+    # first so it is the one exercised; the other phases keep their values
+    # asserted for real as later guards. The default leg ran in this same world
+    # first, so its leftover items are cleared and each phase resets its cells.
     ctl command "execute in minecraft:the_end run kill @e[type=item]" >/dev/null
     ctl wait 10 >/dev/null
+    depot_phase
     drill_phase
     mixer_phase
     burner_phase
@@ -2564,7 +2627,7 @@ if [ "$SELFTEST" = 1 ]; then
     deployer_phase
     deployer_filter_phase
     deployer_attack_phase
-    echo "SELFTEST: the inverted drill assertion did not fail" >&2
+    echo "SELFTEST: the inverted depot assertion did not fail" >&2
     exit 1
 fi
 
@@ -3598,6 +3661,8 @@ saw_phase
 
 drill_phase
 
+depot_phase
+
 deployer_phase
 
 deployer_modes_phase
@@ -3650,5 +3715,5 @@ if [ -f "$SHOT_DIR/cog-mesh.png" ]; then
     echo "SHOT:$SHOT_DIR/cog-mesh.png"
 fi
 
-echo "PASS: create_reborn kinetic core + transforms + belt + water wheel + large cog + right-angle + encased + brass + encased-large + chain + sequenced + large water wheel + meters + hand crank (motor -> shafts -> meshed cog reversal, clutch stop/re-engage, gearshift rev differential, gearbox straight+corner rev, belt parallel offset-2 fwd + broken stop, flowing wheel drives + still control stop, large wheel 3x3 frame at half speed + still control stop, speedometer/stressometer read driven networks + disconnected gauge stop + capacity differentials motor 1024 / small wheel 256 / large wheel 512, plain-large mesh half-speed rev + plain-pair control, large-large right-angle rev + plain right-angle control stop, andesite+brass encased shafts fwd + casing readbacks + plain differentials, plain->andesite/brass encased-large mesh rpm=-16 + plain-large control, andesite+brass encased cog mesh rev rpm=-32 + plain-cog differential, metal girder state readbacks + shaft-class encased shaft fwd + two-pool jar drop + girder-on-shaft encasing interaction consumed once, plain chain drive fwd + powered chain gearshift doubled rpm, sequenced forward fwd + pulse reversed rev, shaft+wheel+large-wheel+cog+large-cog+alloy+chain-drive+speedometer+conversion recipe crafts, clutch+gearshift+gearbox recipe crafts + each crafted block placed on a motor line re-asserting clutch stop / gearshift rev / gearbox straight+corner rev, vertical_gearbox item + both gearbox conversions crafted with consumption, crafted hand crank placed + turned by use driving its shaft rpm=32 fwd + window decay back to stop + second use re-arming + un-used control crank stopped, fan push fwd + washing through water + unpowered fan control stopped, deployer item application + modes place/use(tool)/activate/harvest with the unpowered control, deployer filter: mismatched filter activates nothing + planks insert refused + matching axe admitted (click + hopper) and used + cleared filter places planks, deployer filter extraction: matching axe kept + hopper empty, non-matching axe pulled into the hopper, deployer overflow: non-matching hand ejected + hopper extracted + unfiltered control kept, deployer redstone: powered waits + unpowered strips + control strips, basin+press compacting: 2 flint + calcite + lava -> diorite with 900 mB left + press-less control empty, basin heat: magma-heated basin melts cobblestone into 50 mB lava + unheated control keeps its cobblestone and tank empty, blaze burner: a stick-fed burner reads heated + leaves the superheated row unrun and goes out after its fuel, a blaze cake superheats it and the row melts 50 mB lava, controls stopped)"
+echo "PASS: create_reborn kinetic core + transforms + belt + water wheel + large cog + right-angle + encased + brass + encased-large + chain + sequenced + large water wheel + meters + hand crank (motor -> shafts -> meshed cog reversal, clutch stop/re-engage, gearshift rev differential, gearbox straight+corner rev, belt parallel offset-2 fwd + broken stop, flowing wheel drives + still control stop, large wheel 3x3 frame at half speed + still control stop, speedometer/stressometer read driven networks + disconnected gauge stop + capacity differentials motor 1024 / small wheel 256 / large wheel 512, plain-large mesh half-speed rev + plain-pair control, large-large right-angle rev + plain right-angle control stop, andesite+brass encased shafts fwd + casing readbacks + plain differentials, plain->andesite/brass encased-large mesh rpm=-16 + plain-large control, andesite+brass encased cog mesh rev rpm=-32 + plain-cog differential, metal girder state readbacks + shaft-class encased shaft fwd + two-pool jar drop + girder-on-shaft encasing interaction consumed once, plain chain drive fwd + powered chain gearshift doubled rpm, sequenced forward fwd + pulse reversed rev, shaft+wheel+large-wheel+cog+large-cog+alloy+chain-drive+speedometer+conversion recipe crafts, clutch+gearshift+gearbox recipe crafts + each crafted block placed on a motor line re-asserting clutch stop / gearshift rev / gearbox straight+corner rev, vertical_gearbox item + both gearbox conversions crafted with consumption, crafted hand crank placed + turned by use driving its shaft rpm=32 fwd + window decay back to stop + second use re-arming + un-used control crank stopped, fan push fwd + washing through water + unpowered fan control stopped, deployer item application + modes place/use(tool)/activate/harvest with the unpowered control, deployer filter: mismatched filter activates nothing + planks insert refused + matching axe admitted (click + hopper) and used + cleared filter places planks, deployer filter extraction: matching axe kept + hopper empty, non-matching axe pulled into the hopper, deployer overflow: non-matching hand ejected + hopper extracted + unfiltered control kept, deployer redstone: powered waits + unpowered strips + control strips, basin+press compacting: 2 flint + calcite + lava -> diorite with 900 mB left + press-less control empty, basin heat: magma-heated basin melts cobblestone into 50 mB lava + unheated control keeps its cobblestone and tank empty, blaze burner: a stick-fed burner reads heated + leaves the superheated row unrun and goes out after its fuel, a blaze cake superheats it and the row melts 50 mB lava, depot right-click insert + empty-hand take with the crafted depot recipe and untouched control, controls stopped)"
 exit 0

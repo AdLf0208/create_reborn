@@ -75,6 +75,7 @@ const ENCASED_FAN: &str = "create_reborn:encased_fan";
 const MECHANICAL_SAW: &str = "create_reborn:mechanical_saw";
 const MECHANICAL_DRILL: &str = "create_reborn:mechanical_drill";
 const DEPLOYER: &str = "create_reborn:deployer";
+const DEPOT: &str = "create_reborn:depot";
 /// The wrench item: its click flips a deployer's mode instead of entering the hand.
 const WRENCH: &str = "create_reborn:wrench";
 const WATER: &str = "minecraft:water";
@@ -834,6 +835,7 @@ impl Hooks for Mod {
         machine::register_saw(r, context);
         machine::register_drill(r, context);
         machine::register_deployer(r, context);
+        machine::register_depot(r, context);
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -1040,6 +1042,13 @@ impl Hooks for Mod {
             .and_then(|state| host.block_state_string(state));
         if clicked.as_deref().map(block_name) == Some(BLAZE_BURNER)
             && machine::click_burner(host, level, pos, event)
+        {
+            return Flow::Cancel;
+        }
+        // The depot is a stationary item holder, not a kinetic node, so it is
+        // dispatched before the solver read.
+        if clicked.as_deref().map(block_name) == Some(DEPOT)
+            && machine::click_depot(host, level, pos, event)
         {
             return Flow::Cancel;
         }

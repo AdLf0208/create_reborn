@@ -2500,3 +2500,100 @@ impl BlockEntityPart for BurnerPart {
         }
     }
 }
+
+/// The depot's single stack slot.
+const DEPOT_SLOT: usize = 0;
+/// The depot's slot count (one stationary stack).
+const DEPOT_SLOTS: usize = 1;
+
+/// Declares the block entity type and container of `create_reborn:depot` and
+/// attaches the part.
+pub fn register_depot(r: &mut dyn Registrar, context: &RegistrationContext) {
+    let block = r.block_key(crate::DEPOT);
+    r.block_container(&block, depot_container());
+    let kind = r.block_entity_type("depot").blocks(&["depot"]).build();
+    if let Err(error) = r.block_entity_part(&kind, DepotPart) {
+        context.refuse(&format!(
+            "create_reborn: the depot block entity part was refused: {error}"
+        ));
+    }
+}
+
+/// The depot's container: one stack reachable from every face; automation may
+/// both insert and take it (a stationary belt element, jar ponder text_1).
+fn depot_container() -> ModContainer {
+    ModContainer {
+        slots: DEPOT_SLOTS,
+        faces: std::array::from_fn(|_| vec![DEPOT_SLOT]),
+        inputs: vec![DEPOT_SLOT],
+        outputs: vec![DEPOT_SLOT],
+        menu: None,
+    }
+}
+
+/// A right click on the depot: a held stack goes into its single slot (as much
+/// as fits, merging with the same item), an empty hand takes the stack back.
+/// Jar ponder `create.ponder.depot.text_2`: "Right-Click to manually place or
+/// remove Items from it".
+pub fn click_depot(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    pos: [i32; 3],
+    event: &RightClickBlockEvent<'_>,
+) -> bool {
+    let Some(entity) = host.block_entity(level, pos) else {
+        return false;
+    };
+    let click = &event.click;
+    let Some(held) = click.stack.filter(|stack| stack.count() > 0) else {
+        return take_output(host, entity, event, DEPOT_SLOT, DEPOT_SLOTS);
+    };
+    let incoming = entry_of(held, &*host);
+    let limit = host.max_stack_size(held.item()).unwrap_or(64).min(64);
+    let hand = ItemPlace::PlayerHand {
+        player: click.player,
+        hand: click.hand,
+    };
+    host.transaction(|host, tx| -> Result<bool, ()> {
+        let current = entity
+            .item_slot(&*host, DEPOT_SLOT as u32)
+            .map_err(|_| ())?
+            .map(|stack| entry_of(&stack, &*host));
+        let mut slot = current;
+        let leftover = runtime::depot_insert(&mut slot, Some(&incoming), limit);
+        let count = held.count() - leftover.map_or(0, |(_, n)| n);
+        if count == 0 {
+            return Ok(false);
+        }
+        let taken = hand.extract(&mut *host, tx, &ItemResource::of(held), count);
+        if taken != count {
+            return Err(());
+        }
+        let after = stack_of(slot.as_ref(), host);
+        entity
+            .set_item_slot(&mut *host, tx, DEPOT_SLOT as u32, after)
+            .map_err(|_| ())?;
+        let _ = entity.set_changed(&mut *host);
+        Ok(true)
+    })
+    .unwrap_or(false)
+}
+
+/// The depot block entity: it owns the single container slot.
+struct DepotPart;
+
+#[mod_api::horizon_part]
+impl BlockPart for DepotPart {}
+
+#[mod_api::horizon_part]
+impl BlockEntityPart for DepotPart {
+    /// The block's template carries no vanilla block entity, so this
+    /// declaration is what makes the game create ours (an empty compound).
+    fn block_entity(
+        &self,
+        _level: LevelSide,
+        _event: &mut BlockEntityEvent<'_>,
+    ) -> Option<Compound> {
+        Some(Compound::new())
+    }
+}

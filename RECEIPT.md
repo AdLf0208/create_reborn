@@ -1,11 +1,11 @@
-# Package receipt — create_reborn 0.1.40
+# Package receipt — create_reborn 0.1.41
 
 | field | value |
 |---|---|
-| version | `0.1.40` |
+| version | `0.1.41` |
 | file | `create_reborn.hmod` |
-| bytes | 189,766 |
-| sha256 | `4f73463e086c0ecba48467ff4aa122372b0d602599bd69a2670a3e67b2d79d21` |
+| bytes | 193,270 |
+| sha256 | `23927c1c58a62d4fb5d887353063551aa533accf10abf9ecad5b7a5907280e5f` |
 | source | this tag — the tree here is the source that produced the archive |
 | game | 26.3 |
 | horizon | `ee172b7b26ebc080a62d0914363e5e3c4de68c84` |
