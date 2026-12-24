@@ -1,0 +1,72 @@
+{
+  "textures": {
+    "side": "create_reborn:block/gauge_side",
+    "face": "create_reborn:block/gauge_face_speed"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        4
+      ],
+      "faces": {
+        "down": {
+          "texture": "side"
+        },
+        "up": {
+          "texture": "side"
+        },
+        "north": {
+          "texture": "side"
+        },
+        "south": {
+          "texture": "side"
+        },
+        "west": {
+          "texture": "side"
+        },
+        "east": {
+          "texture": "side"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        4
+      ],
+      "to": [
+        14,
+        14,
+        6
+      ],
+      "faces": {
+        "down": {
+          "texture": "side"
+        },
+        "up": {
+          "texture": "side"
+        },
+        "north": {
+          "texture": "side"
+        },
+        "south": {
+          "texture": "face"
+        },
+        "west": {
+          "texture": "side"
+        },
+        "east": {
+          "texture": "side"
+        }
+      }
+    }
+  ]
+}

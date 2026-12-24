@@ -1,0 +1,85 @@
+{
+  "variants": {
+    "axis=x,extension=false,speed=rev": {
+      "model": "create_reborn:block/large_water_wheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,extension=false,speed=stop": {
+      "model": "create_reborn:block/large_water_wheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,extension=false,speed=fwd": {
+      "model": "create_reborn:block/large_water_wheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,extension=true,speed=rev": {
+      "model": "create_reborn:block/large_water_wheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,extension=true,speed=stop": {
+      "model": "create_reborn:block/large_water_wheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,extension=true,speed=fwd": {
+      "model": "create_reborn:block/large_water_wheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,extension=false,speed=rev": {
+      "model": "create_reborn:block/large_water_wheel"
+    },
+    "axis=y,extension=false,speed=stop": {
+      "model": "create_reborn:block/large_water_wheel"
+    },
+    "axis=y,extension=false,speed=fwd": {
+      "model": "create_reborn:block/large_water_wheel"
+    },
+    "axis=y,extension=true,speed=rev": {
+      "model": "create_reborn:block/large_water_wheel"
+    },
+    "axis=y,extension=true,speed=stop": {
+      "model": "create_reborn:block/large_water_wheel"
+    },
+    "axis=y,extension=true,speed=fwd": {
+      "model": "create_reborn:block/large_water_wheel"
+    },
+    "axis=z,extension=false,speed=rev": {
+      "model": "create_reborn:block/large_water_wheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,extension=false,speed=stop": {
+      "model": "create_reborn:block/large_water_wheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,extension=false,speed=fwd": {
+      "model": "create_reborn:block/large_water_wheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,extension=true,speed=rev": {
+      "model": "create_reborn:block/large_water_wheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,extension=true,speed=stop": {
+      "model": "create_reborn:block/large_water_wheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,extension=true,speed=fwd": {
+      "model": "create_reborn:block/large_water_wheel",
+      "x": 90,
+      "y": 180
+    },
+    "": {
+      "model": "create_reborn:block/large_water_wheel"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ " A ", "AIA", " C " ],
+  "key": {
+    "A": "create_reborn:andesite_alloy",
+    "I": "minecraft:iron_ingot",
+    "C": "create_reborn:andesite_casing"
+  },
+  "result": { "id": "create_reborn:mechanical_drill", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

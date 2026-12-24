@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "PPP", "CCC" ],
+  "key": { "P": "minecraft:iron_ingot", "C": "create_reborn:andesite_alloy" },
+  "result": { "id": "create_reborn:metal_girder", "count": 8 },
+  "category": "misc",
+  "group": ""
+}

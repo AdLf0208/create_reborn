@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ " C ", "SCS", "SSS" ],
+  "key": {
+    "C": "create_reborn:andesite_alloy",
+    "S": "minecraft:iron_ingot"
+  },
+  "result": { "id": "create_reborn:whisk", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "G", "I" ],
+  "key": { "G": "minecraft:glass", "I": "minecraft:iron_ingot" },
+  "result": { "id": "create_reborn:electron_tube", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

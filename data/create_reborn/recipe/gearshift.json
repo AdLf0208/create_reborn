@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [ "create_reborn:andesite_casing", "create_reborn:cogwheel", "minecraft:redstone" ],
+  "result": { "id": "create_reborn:gearshift", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

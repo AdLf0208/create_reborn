@@ -1,0 +1,163 @@
+{
+  "variants": {
+    "axis=x,bottom_shaft=false,speed=rev,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=false,speed=rev,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=false,speed=stop,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=false,speed=stop,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=false,speed=fwd,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=false,speed=fwd,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=true,speed=rev,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=true,speed=rev,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=true,speed=stop,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=true,speed=stop,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=true,speed=fwd,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=true,speed=fwd,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,bottom_shaft=false,speed=rev,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    },
+    "axis=y,bottom_shaft=false,speed=rev,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    },
+    "axis=y,bottom_shaft=false,speed=stop,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    },
+    "axis=y,bottom_shaft=false,speed=stop,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    },
+    "axis=y,bottom_shaft=false,speed=fwd,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    },
+    "axis=y,bottom_shaft=false,speed=fwd,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    },
+    "axis=y,bottom_shaft=true,speed=rev,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    },
+    "axis=y,bottom_shaft=true,speed=rev,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    },
+    "axis=y,bottom_shaft=true,speed=stop,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    },
+    "axis=y,bottom_shaft=true,speed=stop,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    },
+    "axis=y,bottom_shaft=true,speed=fwd,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    },
+    "axis=y,bottom_shaft=true,speed=fwd,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    },
+    "axis=z,bottom_shaft=false,speed=rev,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom_shaft=false,speed=rev,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom_shaft=false,speed=stop,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom_shaft=false,speed=stop,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom_shaft=false,speed=fwd,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom_shaft=false,speed=fwd,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom_shaft=true,speed=rev,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom_shaft=true,speed=rev,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom_shaft=true,speed=stop,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom_shaft=true,speed=stop,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom_shaft=true,speed=fwd,top_shaft=false": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom_shaft=true,speed=fwd,top_shaft=true": {
+      "model": "create_reborn:block/brass_encased_cogwheel",
+      "x": 90,
+      "y": 180
+    },
+    "": {
+      "model": "create_reborn:block/brass_encased_cogwheel"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "GG", "GP", " S" ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "P": "create_reborn:cogwheel",
+    "S": "minecraft:stick"
+  },
+  "result": { "id": "create_reborn:wrench", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

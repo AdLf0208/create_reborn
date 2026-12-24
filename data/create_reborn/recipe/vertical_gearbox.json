@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "C C", " B ", "C C" ],
+  "key": { "B": "create_reborn:andesite_casing", "C": "create_reborn:cogwheel" },
+  "result": { "id": "create_reborn:vertical_gearbox", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

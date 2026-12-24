@@ -1,0 +1,19 @@
+{
+  "template": "minecraft:iron_block",
+  "state_properties": {
+    "bottom": { "type": "boolean" },
+    "top": { "type": "boolean" },
+    "x": { "type": "boolean" },
+    "z": { "type": "boolean" }
+  },
+  "default_state": { "bottom": "false", "top": "false", "x": "false", "z": "false" },
+  "properties": {
+    "hardness": 3.0,
+    "explosion_resistance": 6.0,
+    "requires_tool": true,
+    "sounds": "minecraft:iron_block",
+    "occludes": false
+  },
+  "item": true,
+  "shapes": { "default": [[6, 0, 6, 10, 16, 10]] }
+}

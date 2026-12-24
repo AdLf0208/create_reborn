@@ -1,0 +1,631 @@
+{
+  "variants": {
+    "axis=x,axis_along_first=false,part=start,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=start,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=start,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=start,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=start,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=start,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=middle,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=middle,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=middle,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=middle,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=middle,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=middle,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=end,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=end,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=end,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=end,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=end,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=end,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=none,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=none,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=none,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=none,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=none,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=false,part=none,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=start,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=start,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=start,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=start,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=start,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=start,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=middle,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=middle,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=middle,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=middle,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=middle,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=middle,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=end,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=end,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=end,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=end,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=end,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=end,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=none,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=none,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=none,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=none,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=none,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,axis_along_first=true,part=none,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,axis_along_first=false,part=start,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=start,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=start,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=start,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=start,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=start,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=middle,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=middle,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=middle,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=middle,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=middle,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=middle,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=end,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=end,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=end,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=end,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=end,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=end,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=none,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=none,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=none,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=none,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=none,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=false,part=none,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=start,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=start,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=start,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=start,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=start,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=start,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=middle,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=middle,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=middle,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=middle,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=middle,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=middle,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=end,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=end,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=end,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=end,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=end,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=end,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=none,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=none,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=none,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=none,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=none,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=y,axis_along_first=true,part=none,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    },
+    "axis=z,axis_along_first=false,part=start,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=start,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=start,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=start,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=start,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=start,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=middle,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=middle,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=middle,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=middle,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=middle,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=middle,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=end,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=end,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=end,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=end,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=end,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=end,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=none,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=none,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=none,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=none,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=none,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=false,part=none,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=start,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=start,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=start,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=start,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=start,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=start,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=middle,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=middle,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=middle,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=middle,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=middle,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=middle,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=end,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=end,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=end,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=end,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=end,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=end,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=none,powered=false,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=none,powered=false,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=none,powered=false,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=none,powered=true,speed=rev": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=none,powered=true,speed=stop": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,axis_along_first=true,part=none,powered=true,speed=fwd": {
+      "model": "create_reborn:block/adjustable_chain_gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "": {
+      "model": "create_reborn:block/adjustable_chain_gearshift"
+    }
+  }
+}

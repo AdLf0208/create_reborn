@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [ { "type": "minecraft:item", "name": "create_reborn:brass_encased_large_cogwheel" } ],
+      "condition": { "type": "minecraft:survives_explosion" }
+    }
+  ]
+}

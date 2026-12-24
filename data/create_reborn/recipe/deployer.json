@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "B", "C", "I" ],
+  "key": {
+    "B": "create_reborn:electron_tube",
+    "C": "create_reborn:andesite_casing",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": { "id": "create_reborn:deployer", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

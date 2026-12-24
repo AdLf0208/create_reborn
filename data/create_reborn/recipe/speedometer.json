@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "C", "A" ],
+  "key": { "C": "minecraft:compass", "A": "create_reborn:andesite_casing" },
+  "result": { "id": "create_reborn:speedometer", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "PPP", "PWP", "PPP" ],
+  "key": { "P": "minecraft:oak_planks", "W": "create_reborn:water_wheel" },
+  "result": { "id": "create_reborn:large_water_wheel", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

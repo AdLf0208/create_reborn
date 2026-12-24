@@ -1,0 +1,72 @@
+{
+  "textures": {
+    "chain": "create_reborn:block/chain_side",
+    "casing": "create_reborn:block/casing_side"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        6
+      ],
+      "to": [
+        12,
+        16,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "chain"
+        },
+        "up": {
+          "texture": "chain"
+        },
+        "north": {
+          "texture": "chain"
+        },
+        "south": {
+          "texture": "chain"
+        },
+        "west": {
+          "texture": "chain"
+        },
+        "east": {
+          "texture": "chain"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        13,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "casing"
+        },
+        "up": {
+          "texture": "casing"
+        },
+        "north": {
+          "texture": "casing"
+        },
+        "south": {
+          "texture": "casing"
+        },
+        "west": {
+          "texture": "casing"
+        },
+        "east": {
+          "texture": "casing"
+        }
+      }
+    }
+  ]
+}

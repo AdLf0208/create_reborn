@@ -1,0 +1,85 @@
+{
+  "variants": {
+    "axis=x,speed=rev,head=idle": {
+      "model": "create_reborn:block/mechanical_mixer",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=rev,head=turning": {
+      "model": "create_reborn:block/mechanical_mixer_turning",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,head=idle": {
+      "model": "create_reborn:block/mechanical_mixer",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=stop,head=turning": {
+      "model": "create_reborn:block/mechanical_mixer_turning",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,head=idle": {
+      "model": "create_reborn:block/mechanical_mixer",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,speed=fwd,head=turning": {
+      "model": "create_reborn:block/mechanical_mixer_turning",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,speed=rev,head=idle": {
+      "model": "create_reborn:block/mechanical_mixer"
+    },
+    "axis=y,speed=rev,head=turning": {
+      "model": "create_reborn:block/mechanical_mixer_turning"
+    },
+    "axis=y,speed=stop,head=idle": {
+      "model": "create_reborn:block/mechanical_mixer"
+    },
+    "axis=y,speed=stop,head=turning": {
+      "model": "create_reborn:block/mechanical_mixer_turning"
+    },
+    "axis=y,speed=fwd,head=idle": {
+      "model": "create_reborn:block/mechanical_mixer"
+    },
+    "axis=y,speed=fwd,head=turning": {
+      "model": "create_reborn:block/mechanical_mixer_turning"
+    },
+    "axis=z,speed=rev,head=idle": {
+      "model": "create_reborn:block/mechanical_mixer",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=rev,head=turning": {
+      "model": "create_reborn:block/mechanical_mixer_turning",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,head=idle": {
+      "model": "create_reborn:block/mechanical_mixer",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=stop,head=turning": {
+      "model": "create_reborn:block/mechanical_mixer_turning",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,head=idle": {
+      "model": "create_reborn:block/mechanical_mixer",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,speed=fwd,head=turning": {
+      "model": "create_reborn:block/mechanical_mixer_turning",
+      "x": 90,
+      "y": 180
+    },
+    "": {
+      "model": "create_reborn:block/mechanical_mixer"
+    }
+  }
+}

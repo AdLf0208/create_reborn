@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "S", "C", "I" ],
+  "key": {
+    "S": "create_reborn:cogwheel",
+    "C": "create_reborn:andesite_casing",
+    "I": "create_reborn:whisk"
+  },
+  "result": { "id": "create_reborn:mechanical_mixer", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

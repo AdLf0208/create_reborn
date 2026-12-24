@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [ "create_reborn:andesite_casing", "minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:iron_nugget" ],
+  "result": { "id": "create_reborn:encased_chain_drive", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

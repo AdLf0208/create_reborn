@@ -1,0 +1,113 @@
+{
+  "textures": {
+    "side": "create_reborn:block/mixer_side",
+    "top": "create_reborn:block/mixer_top",
+    "head": "create_reborn:block/mixer_head"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "side"
+        },
+        "up": {
+          "texture": "top"
+        },
+        "north": {
+          "texture": "side"
+        },
+        "south": {
+          "texture": "side"
+        },
+        "west": {
+          "texture": "side"
+        },
+        "east": {
+          "texture": "side"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        1,
+        7
+      ],
+      "to": [
+        9,
+        8,
+        9
+      ],
+      "faces": {
+        "down": {
+          "texture": "head"
+        },
+        "up": {
+          "texture": "head"
+        },
+        "north": {
+          "texture": "head"
+        },
+        "south": {
+          "texture": "head"
+        },
+        "west": {
+          "texture": "head"
+        },
+        "east": {
+          "texture": "head"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        1,
+        7.75
+      ],
+      "to": [
+        13.5,
+        7,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "head"
+        },
+        "south": {
+          "texture": "head"
+        }
+      }
+    },
+    {
+      "from": [
+        7.75,
+        1,
+        2.5
+      ],
+      "to": [
+        8.25,
+        7,
+        13.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "head"
+        },
+        "west": {
+          "texture": "head"
+        }
+      }
+    }
+  ]
+}

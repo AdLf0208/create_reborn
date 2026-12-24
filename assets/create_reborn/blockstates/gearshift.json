@@ -1,0 +1,85 @@
+{
+  "variants": {
+    "axis=x,powered=false,speed=rev": {
+      "model": "create_reborn:block/gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,powered=false,speed=stop": {
+      "model": "create_reborn:block/gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,powered=false,speed=fwd": {
+      "model": "create_reborn:block/gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,powered=true,speed=rev": {
+      "model": "create_reborn:block/gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,powered=true,speed=stop": {
+      "model": "create_reborn:block/gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,powered=true,speed=fwd": {
+      "model": "create_reborn:block/gearshift",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,powered=false,speed=rev": {
+      "model": "create_reborn:block/gearshift"
+    },
+    "axis=y,powered=false,speed=stop": {
+      "model": "create_reborn:block/gearshift"
+    },
+    "axis=y,powered=false,speed=fwd": {
+      "model": "create_reborn:block/gearshift"
+    },
+    "axis=y,powered=true,speed=rev": {
+      "model": "create_reborn:block/gearshift"
+    },
+    "axis=y,powered=true,speed=stop": {
+      "model": "create_reborn:block/gearshift"
+    },
+    "axis=y,powered=true,speed=fwd": {
+      "model": "create_reborn:block/gearshift"
+    },
+    "axis=z,powered=false,speed=rev": {
+      "model": "create_reborn:block/gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,powered=false,speed=stop": {
+      "model": "create_reborn:block/gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,powered=false,speed=fwd": {
+      "model": "create_reborn:block/gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,powered=true,speed=rev": {
+      "model": "create_reborn:block/gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,powered=true,speed=stop": {
+      "model": "create_reborn:block/gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,powered=true,speed=fwd": {
+      "model": "create_reborn:block/gearshift",
+      "x": 90,
+      "y": 180
+    },
+    "": {
+      "model": "create_reborn:block/gearshift"
+    }
+  }
+}

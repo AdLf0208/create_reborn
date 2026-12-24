@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [ "create_reborn:andesite_casing", "create_reborn:shaft", "minecraft:redstone" ],
+  "result": { "id": "create_reborn:clutch", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

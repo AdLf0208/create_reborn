@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [ "create_reborn:encased_chain_drive", "create_reborn:electron_tube" ],
+  "result": { "id": "create_reborn:adjustable_chain_gearshift", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

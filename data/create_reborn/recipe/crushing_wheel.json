@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "AAA", "APA", "ASA" ],
+  "key": {
+    "A": "create_reborn:andesite_alloy",
+    "P": "minecraft:oak_planks",
+    "S": "minecraft:stone"
+  },
+  "result": { "id": "create_reborn:crushing_wheel", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

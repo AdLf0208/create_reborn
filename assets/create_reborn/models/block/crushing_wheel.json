@@ -1,0 +1,104 @@
+{
+  "textures": {
+    "side": "create_reborn:block/crushing_wheel_side",
+    "top": "create_reborn:block/crushing_wheel_top"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        15,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "top"
+        },
+        "up": {
+          "texture": "top"
+        },
+        "north": {
+          "texture": "side"
+        },
+        "south": {
+          "texture": "side"
+        },
+        "west": {
+          "texture": "side"
+        },
+        "east": {
+          "texture": "side"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        1,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "top"
+        },
+        "up": {
+          "texture": "top"
+        },
+        "north": {
+          "texture": "top"
+        },
+        "south": {
+          "texture": "top"
+        },
+        "west": {
+          "texture": "top"
+        },
+        "east": {
+          "texture": "top"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        15,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "top"
+        },
+        "up": {
+          "texture": "top"
+        },
+        "north": {
+          "texture": "top"
+        },
+        "south": {
+          "texture": "top"
+        },
+        "west": {
+          "texture": "top"
+        },
+        "east": {
+          "texture": "top"
+        }
+      }
+    }
+  ]
+}

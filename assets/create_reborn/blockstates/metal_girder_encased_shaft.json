@@ -1,0 +1,163 @@
+{
+  "variants": {
+    "axis=x,bottom=false,speed=rev,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom=false,speed=rev,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom=false,speed=stop,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom=false,speed=stop,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom=false,speed=fwd,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom=false,speed=fwd,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom=true,speed=rev,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom=true,speed=rev,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom=true,speed=stop,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom=true,speed=stop,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom=true,speed=fwd,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom=true,speed=fwd,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,bottom=false,speed=rev,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    },
+    "axis=y,bottom=false,speed=rev,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    },
+    "axis=y,bottom=false,speed=stop,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    },
+    "axis=y,bottom=false,speed=stop,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    },
+    "axis=y,bottom=false,speed=fwd,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    },
+    "axis=y,bottom=false,speed=fwd,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    },
+    "axis=y,bottom=true,speed=rev,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    },
+    "axis=y,bottom=true,speed=rev,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    },
+    "axis=y,bottom=true,speed=stop,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    },
+    "axis=y,bottom=true,speed=stop,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    },
+    "axis=y,bottom=true,speed=fwd,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    },
+    "axis=y,bottom=true,speed=fwd,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    },
+    "axis=z,bottom=false,speed=rev,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom=false,speed=rev,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom=false,speed=stop,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom=false,speed=stop,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom=false,speed=fwd,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom=false,speed=fwd,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom=true,speed=rev,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom=true,speed=rev,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom=true,speed=stop,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom=true,speed=stop,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom=true,speed=fwd,top=false": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,bottom=true,speed=fwd,top=true": {
+      "model": "create_reborn:block/metal_girder_encased_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "": {
+      "model": "create_reborn:block/metal_girder_encased_shaft"
+    }
+  }
+}

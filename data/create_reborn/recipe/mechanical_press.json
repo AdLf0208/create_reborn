@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "S", "C", "I" ],
+  "key": {
+    "S": "create_reborn:shaft",
+    "C": "create_reborn:andesite_casing",
+    "I": "minecraft:iron_block"
+  },
+  "result": { "id": "create_reborn:mechanical_press", "count": 1 },
+  "category": "misc",
+  "group": ""
+}
