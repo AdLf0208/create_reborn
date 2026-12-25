@@ -1197,13 +1197,82 @@ def depot_model():
         },
         "elements": [
             box([0, 0, 0], [16, 4, 16], {
-                "up": "top", "down": "side", "north": "side",
-                "south": "side", "west": "side", "east": "side",
+                "up": {"texture": "top"}, "down": {"texture": "side"},
+                "north": {"texture": "side"}, "south": {"texture": "side"},
+                "west": {"texture": "side"}, "east": {"texture": "side"},
             }),
             box([0, 4, 0], [16, 5, 2], all_faces("side")),
             box([0, 4, 14], [16, 5, 16], all_faces("side")),
             box([0, 4, 2], [2, 5, 14], all_faces("side")),
             box([14, 4, 2], [16, 5, 14], all_faces("side")),
+        ],
+    }
+
+
+def weighted_ejector_casing():
+    """Ejector casing: brass-andesite bands around a dark iron housing, no jar bytes."""
+    px = blank(IRON)
+    for y in range(16):
+        for x in range(16):
+            if y in (0, 15) or x in (0, 15):
+                px[y][x] = ANDESITE_DARK
+            elif y in (2, 13):
+                px[y][x] = BRASS_DARK
+            elif 5 <= y <= 10 and 5 <= x <= 10:
+                px[y][x] = HUB
+    return px
+
+
+def weighted_ejector_top():
+    """Ejector top plate: a brass launch chute pointing south, no jar bytes."""
+    px = blank(BRASS_DARK)
+    for y in range(16):
+        for x in range(16):
+            if x in (0, 15) or y in (0, 15):
+                px[y][x] = ANDESITE_DARK
+            elif 4 <= x <= 11 and 1 <= y <= 11:
+                px[y][x] = ANDESITE if y < 11 else BRASS
+            elif 6 <= x <= 9 and 12 <= y <= 15:
+                px[y][x] = IRON_LIGHT
+    return px
+
+
+def weighted_ejector_inner():
+    """Ejector inner bed: dark iron with a brass weight ridge, no jar bytes."""
+    px = blank(HUB)
+    for y in range(16):
+        for x in range(16):
+            if x in (6, 7, 8, 9) and 3 <= y <= 12:
+                px[y][x] = BRASS
+            if x in (0, 15) or y in (0, 15):
+                px[y][x] = IRON_DARK
+    return px
+
+
+def weighted_ejector_model():
+    """Andesite base, brass launch chute on top and a small weighted lever."""
+    return {
+        "textures": {
+            "side": "create_reborn:block/weighted_ejector_casing",
+            "top": "create_reborn:block/weighted_ejector_top",
+            "inner": "create_reborn:block/weighted_ejector_inner",
+        },
+        "elements": [
+            box([0, 0, 0], [16, 3, 16], {
+                "up": {"texture": "inner"}, "down": {"texture": "side"},
+                "north": {"texture": "side"}, "south": {"texture": "side"},
+                "west": {"texture": "side"}, "east": {"texture": "side"},
+            }),
+            box([0, 3, 0], [16, 12, 3], all_faces("side")),
+            box([0, 3, 13], [16, 12, 16], all_faces("side")),
+            box([0, 3, 3], [3, 12, 13], all_faces("side")),
+            box([13, 3, 3], [16, 12, 13], all_faces("side")),
+            box([2, 12, 2], [14, 13, 14], {
+                "up": {"texture": "top"}, "down": {"texture": "inner"},
+                "north": {"texture": "side"}, "south": {"texture": "top"},
+                "west": {"texture": "side"}, "east": {"texture": "side"},
+            }),
+            box([6, 13, 2], [10, 14, 6], all_faces("inner")),
         ],
     }
 
@@ -1723,6 +1792,16 @@ def generated_files():
     })
     put("items/depot.json", {"model": {"type": "minecraft:model", "model": "create_reborn:block/depot"}})
 
+    put("textures/block/weighted_ejector_casing.png", png_rgba(16, 16, weighted_ejector_casing()))
+    put("textures/block/weighted_ejector_top.png", png_rgba(16, 16, weighted_ejector_top()))
+    put("textures/block/weighted_ejector_inner.png", png_rgba(16, 16, weighted_ejector_inner()))
+    put("models/block/weighted_ejector.json", weighted_ejector_model())
+    combos = [(("facing", f), ("speed", s))
+              for f in ("down", "up", "north", "south", "west", "east") for s in SPEEDS]
+    put("blockstates/weighted_ejector.json",
+        blockstates("weighted_ejector", combos, lambda c: FACING_ROT[dict(c)["facing"]]))
+    put("items/weighted_ejector.json", {"model": {"type": "minecraft:model", "model": "create_reborn:block/weighted_ejector"}})
+
     put("textures/block/deployer_side.png", png_rgba(16, 16, deployer_side()))
     put("textures/block/deployer_hand.png", png_rgba(16, 16, deployer_hand()))
     put("models/block/deployer.json", deployer_model())
@@ -1778,6 +1857,7 @@ def generated_files():
         "block.create_reborn.mechanical_drill": "Mechanical Drill",
         "block.create_reborn.deployer": "Deployer",
         "block.create_reborn.depot": "Depot",
+        "block.create_reborn.weighted_ejector": "Weighted Ejector",
         "itemGroup.create_reborn.main": "Create Reborn",
     })
     return files

@@ -187,6 +187,13 @@ pub enum Kind {
     /// rotation and drives nothing onward; its block entity breaks the block
     /// it faces while it turns.
     Drill,
+    /// A weighted ejector: a terminal driven coaxially from its back along
+    /// its facing axis (jar ponder text_6: "Supply Rotational Force in order
+    /// to charge it up"; text_7: "Items placed on the ejector cause it to
+    /// trigger"). It reads rotation and drives nothing onward; once charged,
+    /// its block entity launches the held stack to the block in front (jar
+    /// ponder text_5).
+    WeightedEjector,
 }
 
 /// Speed a creative motor outputs, in RPM. Slice 1 has this one source speed;
@@ -302,7 +309,8 @@ fn solve_assigned(nodes: &[Node]) -> (Vec<i64>, Vec<bool>) {
             | Kind::CrushingWheel
             | Kind::Basin
             | Kind::Mixer
-            | Kind::Drill => None,
+            | Kind::Drill
+            | Kind::WeightedEjector => None,
             Kind::GearshiftPowered | Kind::SequencedReverse => Some(-speed),
             Kind::SequencedFastForward => Some(speed * 2),
             Kind::SequencedFastReverse => Some(-speed * 2),
@@ -1894,6 +1902,61 @@ pub fn depot_insert(
 /// Empties `slot` into the player's hand, returning the stack taken.
 pub fn depot_take(slot: &mut DepotSlot) -> Option<(String, u32)> {
     slot.take()
+}
+
+/// Ticks of rotational force a weighted ejector needs before it can fire.
+/// Port constant, mirroring jar ponder `create.ponder.weighted_ejector.text_6`
+/// ("Supply Rotational Force in order to charge it up").
+pub const EJECTOR_CHARGE_TICKS: i64 = 30;
+/// Ticks after an ejection before the next charge can fire.
+pub const EJECTOR_COOLDOWN_TICKS: i64 = 20;
+
+/// A weighted ejector's saved charge and post-ejection cooldown, in ticks.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct WeightedEjectorState {
+    pub charge: i64,
+    pub cooldown: i64,
+}
+
+/// The outcome of one weighted ejector tick.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum EjectorTick {
+    /// Nothing happened: idle, cooling down, or charging without an item.
+    Idle,
+    /// Rotational force is building the charge.
+    Charging,
+    /// Fully charged and holding an item: launch the stack now.
+    Eject,
+}
+
+/// One weighted ejector tick: charge only while `rotating`, and fire once
+/// when charged and `has_item`; then cool down before another charge.
+/// Jar ponder `create.ponder.weighted_ejector.text_6` ("Supply Rotational
+/// Force in order to charge it up") and `text_7` ("Items placed on the
+/// ejector cause it to trigger").
+#[must_use]
+pub fn tick_weighted_ejector(
+    state: &mut WeightedEjectorState,
+    rotating: bool,
+    has_item: bool,
+) -> EjectorTick {
+    if state.cooldown > 0 {
+        state.cooldown -= 1;
+        return EjectorTick::Idle;
+    }
+    if !rotating {
+        state.charge = 0;
+        return EjectorTick::Idle;
+    }
+    if state.charge < EJECTOR_CHARGE_TICKS {
+        state.charge += 1;
+    }
+    if state.charge >= EJECTOR_CHARGE_TICKS && has_item {
+        state.charge = 0;
+        state.cooldown = EJECTOR_COOLDOWN_TICKS;
+        return EjectorTick::Eject;
+    }
+    EjectorTick::Charging
 }
 
 #[cfg(test)]
@@ -4708,5 +4771,78 @@ mod tests {
         );
         assert_eq!(slot, None);
         assert_eq!(depot_take(&mut slot), None);
+    }
+
+    #[test]
+    fn a_weighted_ejector_charges_only_while_driven_and_fires_once_per_charge() {
+        let mut state = WeightedEjectorState::default();
+        // Rotational force with no item builds the charge but never fires,
+        // and the charge caps at EJECTOR_CHARGE_TICKS.
+        for _ in 0..(EJECTOR_CHARGE_TICKS + 10) {
+            assert_eq!(
+                tick_weighted_ejector(&mut state, true, false),
+                EjectorTick::Charging
+            );
+        }
+        assert_eq!(state.charge, EJECTOR_CHARGE_TICKS);
+        // An item on a charged ejector triggers one launch.
+        assert_eq!(
+            tick_weighted_ejector(&mut state, true, true),
+            EjectorTick::Eject
+        );
+        assert_eq!(state.charge, 0);
+        assert_eq!(state.cooldown, EJECTOR_COOLDOWN_TICKS);
+        // The cooldown gates another launch even with an item still held.
+        for _ in 0..EJECTOR_COOLDOWN_TICKS {
+            assert_eq!(
+                tick_weighted_ejector(&mut state, true, true),
+                EjectorTick::Idle
+            );
+        }
+        // After the cooldown it charges again and can fire a second stack.
+        for _ in 0..(EJECTOR_CHARGE_TICKS - 1) {
+            assert_eq!(
+                tick_weighted_ejector(&mut state, true, true),
+                EjectorTick::Charging
+            );
+        }
+        assert_eq!(
+            tick_weighted_ejector(&mut state, true, true),
+            EjectorTick::Eject
+        );
+    }
+
+    #[test]
+    fn an_undriven_weighted_ejector_loses_its_charge_and_never_fires() {
+        let mut state = WeightedEjectorState {
+            charge: EJECTOR_CHARGE_TICKS,
+            cooldown: 3,
+        };
+        for _ in 0..(EJECTOR_CHARGE_TICKS * 2) {
+            assert_eq!(
+                tick_weighted_ejector(&mut state, false, true),
+                EjectorTick::Idle
+            );
+        }
+        assert_eq!(
+            state,
+            WeightedEjectorState::default(),
+            "without rotational force the charge and cooldown drain back to rest"
+        );
+    }
+
+    #[test]
+    fn a_weighted_ejector_reads_rotation_from_a_shaft_and_drives_nothing() {
+        let nodes = [
+            motor(Axis::X),
+            shaft(1, Axis::X),
+            Node {
+                pos: [2, 100, 0],
+                kind: Kind::WeightedEjector,
+                axis: Axis::X,
+            },
+            shaft(3, Axis::X),
+        ];
+        assert_eq!(solve(&nodes), [MOTOR_RPM, MOTOR_RPM, MOTOR_RPM, 0]);
     }
 }

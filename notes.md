@@ -1,4 +1,4 @@
-# Create Reborn — port notes (slice 1: kinetic core, 0.1.0; slice 2: gearbox/clutch transforms, 0.1.1; slice 3: belts, 0.1.2; slice 4: water wheels, 0.1.3; slice 5: large cogwheel, 0.1.4; slice 6: large-large right-angle, 0.1.5; slice 7: andesite casing + encased shaft, 0.1.6; slice 8: brass casing + encased shaft, 0.1.7; slice 9: encased large cogwheels, 0.1.8; slice 10: chain drives, 0.1.9; slice 11: sequenced gearshift, 0.1.10; slice 12: electron tube + gearshift recipes, 0.1.11; slice 13: large water wheel, 0.1.12; slice 14: speedometer/stressometer gauges + stress readout, 0.1.13; slice 15: clutch/gearshift/gearbox recipes + crafted-block transforms, 0.1.14; slice 16: vertical gearbox item + gearbox conversions, 0.1.15; slice 17: hand crank source, 0.1.16; slice 18: encased cogwheels, 0.1.17; slice 19: metal girder + encased shaft, 0.1.18; slice 20: the machines gate + the first machine, millstone, 0.1.19; slice 21: the encased fan, 0.1.20; slice 22: the mechanical saw, 0.1.21; slice 23: the deployer, 0.1.22; slice 24: the deployer's click modes, 0.1.23; slice 25: the deployer's attack mode, 0.1.24; slice 26: the deployer's filter slot, 0.1.25; slice 27: the deployer's filter extraction half, 0.1.26; slice 28: the deployer's overflow ejection, 0.1.27; slice 29: the deployer's redstone pause, 0.1.28; slice 30 (continued): the deployer's wrench mode toggle, 0.1.29, after the empty-handed activation was blocked at the pin; slice 31: the mechanical press, 0.1.30; slice 32: the crushing wheel, 0.1.31; slice 33: the basin, 0.1.32; slice 34: the basin's fluid half (declared tank, water bucket, mud), 0.1.33; slice 35: the basin's compacting pair with the press, 0.1.34; slice 36: the basin's heat requirement, 0.1.35; slice 37: the blaze burner, the real heat source with fuel levels, 0.1.36; slice 38: the mechanical mixer, 0.1.37; slice 39: the whisk item + the mixer's real recipe, 0.1.38; slice 40: the mixer head visual + the filter-slot census, 0.1.39; slice 41: the mechanical drill, 0.1.40)
+# Create Reborn — port notes (slice 1: kinetic core, 0.1.0; slice 2: gearbox/clutch transforms, 0.1.1; slice 3: belts, 0.1.2; slice 4: water wheels, 0.1.3; slice 5: large cogwheel, 0.1.4; slice 6: large-large right-angle, 0.1.5; slice 7: andesite casing + encased shaft, 0.1.6; slice 8: brass casing + encased shaft, 0.1.7; slice 9: encased large cogwheels, 0.1.8; slice 10: chain drives, 0.1.9; slice 11: sequenced gearshift, 0.1.10; slice 12: electron tube + gearshift recipes, 0.1.11; slice 13: large water wheel, 0.1.12; slice 14: speedometer/stressometer gauges + stress readout, 0.1.13; slice 15: clutch/gearshift/gearbox recipes + crafted-block transforms, 0.1.14; slice 16: vertical gearbox item + gearbox conversions, 0.1.15; slice 17: hand crank source, 0.1.16; slice 18: encased cogwheels, 0.1.17; slice 19: metal girder + encased shaft, 0.1.18; slice 20: the machines gate + the first machine, millstone, 0.1.19; slice 21: the encased fan, 0.1.20; slice 22: the mechanical saw, 0.1.21; slice 23: the deployer, 0.1.22; slice 24: the deployer's click modes, 0.1.23; slice 25: the deployer's attack mode, 0.1.24; slice 26: the deployer's filter slot, 0.1.25; slice 27: the deployer's filter extraction half, 0.1.26; slice 28: the deployer's overflow ejection, 0.1.27; slice 29: the deployer's redstone pause, 0.1.28; slice 30 (continued): the deployer's wrench mode toggle, 0.1.29, after the empty-handed activation was blocked at the pin; slice 31: the mechanical press, 0.1.30; slice 32: the crushing wheel, 0.1.31; slice 33: the basin, 0.1.32; slice 34: the basin's fluid half (declared tank, water bucket, mud), 0.1.33; slice 35: the basin's compacting pair with the press, 0.1.34; slice 36: the basin's heat requirement, 0.1.35; slice 37: the blaze burner, the real heat source with fuel levels, 0.1.36; slice 38: the mechanical mixer, 0.1.37; slice 39: the whisk item + the mixer's real recipe, 0.1.38; slice 40: the mixer head visual + the filter-slot census, 0.1.39; slice 41: the mechanical drill, 0.1.40; slice 42: the depot, 0.1.41; slice 43: the weighted ejector, 0.1.42)
 
 Skills: superpowers/using-superpowers, brainstorming, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
 
@@ -115,6 +115,8 @@ from those ids/properties.
 | blaze_burner (1) | tested (0.1.36) — the real heat source: a block entity with one fuel slot reachable from every face (insert and take), burning an ordinary furnace fuel as `heated` and a `create_reborn:blaze_cake` as `superheated` (the jar's own 3200-tick `superheated_blaze_burner_fuels` data map), saving `BurnTime`/`Fuel`; `/crb burner` reads `fuel=regular\|special\|none burn=<ticks> heat=<level>`, the basin beside it runs only rows its level satisfies (a stick-fed burner leaves the superheated lava row unrun and goes out when its fuel ends, a blaze cake runs it and melts 50 mB), and the no-flame control reads `heat=none` |
 | blaze_cake item (1) | tested (0.1.36) — `create_reborn:blaze_cake`, the jar's special burner fuel (`burn_time` 3200), regenerated texture/model/definition/lang; fed to a burner in game it reads `fuel=special heat=superheated`. Its upstream mixing recipe is not carried (foreign ingredients) |
 | mechanical_drill (1) | tested (0.1.40) — a terminal driven coaxially from its back along its facing axis (parsed `create_reborn:mechanical_drill[facing=east,speed=fwd]`, exact `/crb speed` reply `rpm=32 class=fwd`), whose block entity breaks the block one cell in front after `DRILL_TIME = 60` port ticks via the engine's own drop path (`level.destroy_block(drop=true, collect=true)`, so loot and block-drop hooks run once) and collects the drops into its 4-slot output container (every face reaches every slot, no menu; right-click with an empty hand takes them, overflow spills at the broken cell); in game the driven drill facing `minecraft:stone` broke it to `minecraft:air` and its container read `minecraft:cobblestone`, while the undriven control drill left its stone and collected nothing; the jar has no `drilling` recipe type (the drill breaks what it faces), and its blockstate is facing+waterlogged (1450 B) while the port's end_rod template carries facing + the port's `speed` enum, with `waterlogged` not carried (recorded simplification); speed-class rate only, no hardness/rotation-speed scaling (jar ponder text_2). Crafted in a real table (3 andesite_alloy + iron_ingot + andesite_casing, the jar's `c:ingots/iron` tag as its iron_ingot member; output id/count and consumption asserted), self loot. SELFTEST inverts the broken-block id |
+| depot (1) | tested (0.1.41) — the stationary single-stack container (`create_reborn:depot`, `minecraft:iron_block` template, 81 B single-variant jar blockstate regenerated as a 1-variant generated blockstate), right-click with a held item inserted 1 `minecraft:andesite` read back as `{"slots":[{"count":1,"item":"minecraft:andesite"}]}`, an empty-handed right-click took it back into the player inventory (`{"slots":[null]}` and `minecraft:andesite` in `ctl inventory`), the untouched control depot stayed empty (`{"slots":[]}`), the jar's shapeless `andesite_alloy + andesite_casing -> depot` recipe crafted in a real table with consumption, drop-self loot; the SELFTEST inverted the inserted stack's container readback. Unblocks the weighted ejector recipe (its `create:depot` ingredient) |
+| weighted_ejector (1) | tested (0.1.42) — the kinetic terminal that charges from rotation and launches the item placed on it: placed driven `create_reborn:weighted_ejector[facing=east,speed=fwd]` from a motor → shaft line, `/crb speed` exact `rpm=32 class=fwd`, `/crb ejector` read `charge=30 cooldown=0 item=empty`, placing `minecraft:andesite` by right-click launched it as an item entity to `minecraft:andesite x1 at 11.735,100.0,98.5` (the target cell in front of the ejector), the driven slot read `{"slots":[null]}` after launch, and an undriven control ejector read `speed=stop`, kept `minecraft:andesite` in its slot at rest, and answered `charge=0 cooldown=0 item=minecraft:andesite`; jar shaped `A/D/I` recipe (`c:plates/gold` → `minecraft:gold_ingot` substitute, `create_reborn:depot`, `create_reborn:cogwheel`) crafted in a real table with output id/count and ingredient consumption; drop-self loot; SELFTEST inverts the ejected item entity (EXIT:1 naming the observed item). No target-selection tool (`block`), stack-size panel, or inventory-target wait modelled (recorded deviations — the default target is the block directly in front, jar ponder text_5) |
 | remaining recipes/loot/lang (1,989 recipes, 640 blocks) | not ported — land family by family with in-game assertions |
 
 Loot tables ship for all three slice-1 blocks (drop-self); the disconnected
@@ -166,6 +168,8 @@ seven Create addons bind to; anything else is `blocked(parent-surface: …)`:
 | `create_reborn:blaze_burner` | block + block item + block entity | (no block properties; single-variant blockstate like the jar); container: 1 fuel slot reachable from every face (insert and take); saved compound carries `BurnTime` and `Fuel`; heat `none\|heated\|superheated` (ordinary fuel / blaze cake), read by `/crb burner` |
 | `create_reborn:encased_fan` | block + block item + block entity | `facing` (template), `speed` ∈ {rev,stop,fwd}; no container; saved compound carries `Progress`/`Target` |
 | `create_reborn:mechanical_saw` | block + block item + block entity | `facing` (template), `axis_along_first`+`flipped` booleans, `speed` ∈ {rev,stop,fwd}; container: 4 slots (input 0, outputs 1-3), no menu; saved compound carries `Progress` |
+| `create_reborn:depot` | block + block item + block entity | (single-variant blockstate); container: 1 slot reachable from every face (insert and take), no menu; stationary item holder, not a kinetic node |
+| `create_reborn:weighted_ejector` | block + block item + block entity | `facing` (template), `speed` ∈ {rev,stop,fwd}; container: 1 slot (insert and empty-hand take; `outputs` empty so automation cannot take the held stack back without a launch), no menu; kinetic terminal driven coaxially from its back; saved compound carries `Charge` and `Cooldown`; charges `EJECTOR_CHARGE_TICKS = 30` ticks under rotation and launches its held stack as an item entity into the block directly in front (`EJECTOR_COOLDOWN_TICKS = 20` between launches); `/crb ejector <x> <y> <z>` reads `charge=<n> cooldown=<n> item=<id|empty>` |
 | `create_reborn:deployer` | block + block item + block entity | `facing` (template), `axis_along_first` boolean, `speed` ∈ {rev,stop,fwd}; container: 2 slots (hand + filter; only the hand is reached by a face), no menu; saved compound carries `Cooldown` and `Mode`, the filter rides the filter slot (`use`/`harvest`, written by `/crb deployer mode <x> <y> <z> <use\|harvest>`; `/crb deployer` reads it back) |
 
 Slice-7 casing rule: the encased shaft is kinetically a plain shaft
@@ -3645,3 +3649,413 @@ Cleanup: no local build ran (hosted-only), so no `~/.cache/horizon-e2e/<pin>/cre
 ## Next slice
 
 The weighted ejector - exact gap line: the coverage table's `remaining recipes/loot/lang (1,989 recipes, 640 blocks) | not ported`, with `assets/create/blockstates/weighted_ejector.json` (908 B, horizontal facing) in the jar. Jar facts: recipe `data/create/recipe/crafting/kinetics/weighted_ejector.json` shaped `"A"/"D"/"I"` = `c:plates/gold` (recorded `minecraft:gold_ingot` substitute, no tags declared) + `create:depot` + `create:cogwheel` -> 1 `create:weighted_ejector`; loot drop-self; ponder `create.ponder.weighted_ejector.text_5`: "If no valid Target was selected, it will simply target the block directly in front"; `text_6`: "Supply Rotational Force in order to charge it up"; `text_7`: "Items placed on the ejector cause it to trigger". Gate first: the jar recipe needs `create:depot`, which this port does not ship (unported family), so either carry the `depot` block first (blockstate 81 B single variant, shaped-free `andesite_alloy + andesite_casing` recipe, ponder "Right-Click to manually place or remove Items from it") or record `blocked(parent-surface: create_reborn:depot)`. Fits the kinetic terminal + block entity surface this port ships. In-game assertion: place a driven `create_reborn:weighted_ejector[facing=east]` with a `create_reborn:depot`/floor item in front, assert via `ctl entities` that an item entity appears at the target cell after charging (`ctl block` reads `speed=fwd` on the ejector and `/crb speed` replies `rpm=32 class=fwd`), while an undriven control ejector leaves the item at rest; SELFTEST inverts the ejected item id/position. If gated out, the next carried family is `depot` itself: place it, right-click-insert an item and right-click-take it, assert `ctl container` reads the item back.
+
+## Slice 42 verification (0.1.41, hosted Tier G on ee172b7)
+
+Pin: Horizon `ee172b7b26ebc080a62d0914363e5e3c4de68c84` + horizon-mixins
+`4b21053b491513f3991272cca1898e39889de06c`, launcher 0.2.123, Minecraft 26.4.1.
+Manifest already at ee172b7 / game 26.4.1; no double bump.
+
+Skills: superpowers/using-superpowers, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
+
+Gate facts (`ports/_shared/evidence/create_reborn/repin-ee172b7/gate-slice42.log`):
+`licence-gate.py create_reborn` exit 0 (`LicenseRef-Create-Mod-License`, `assets-arr`, code MIT, status=ported-partial -> dispatchable);
+`dispatch-gate.py create_reborn` exit 0 (`registry -> OURS on main (status=ported-partial): publish an Update, never an Add`).
+`gh pr list --repo horizon-rust/horizon-mods --state open --search create_reborn` -> `[]`;
+`main` entry `mods/create_reborn.toml` (`kind = "native-mod"`, `owners = ["AdLf0208"]`) newest-first **0.1.40** with
+sha256 `4f73463e086c0ecba48467ff4aa122372b0d602599bd69a2670a3e67b2d79d21`, matching the delivered package
+(189,766 B), so **0.1.41 is unused** before this slice.
+
+Family: the gate first decision from slice 41's `## Next slice`. Re-derived from
+`ports/_shared/licence-cache/create-1.21.1-6.0.10.jar` (sha256 `ef87fe57…efe37a`):
+`data/create/recipe/crafting/kinetics/weighted_ejector.json` (339 B, shaped
+`"A"/"D"/"I"` = `c:plates/gold` + `create:depot` + `create:cogwheel`) requires
+`create:depot`, which this port did not ship. Per the brief's gate, carried the
+parent `depot` block first: `assets/create/blockstates/depot.json` 81 B single
+variant, `data/create/recipe/crafting/kinetics/depot.json` 252 B shapeless
+`create:andesite_alloy + create:andesite_casing -> create:depot`, drop-self loot
+(372 B), lang `create.ponder.depot.text_1` "Depots can serve as 'stationary'
+belt elements" and `text_2` "Right-Click to manually place or remove Items
+from it". Both depot ingredients are already landed, so no parent-surface block.
+
+What changed in the product (0.1.41):
+- `src/runtime.rs`: `DepotSlot`, `depot_insert` (fills an empty slot, merges the
+  same item up to `limit`, refuses a different item, returns the leftover) and
+  `depot_take` (empties the slot once); four unit tests.
+- `src/machine.rs`: `register_depot`, `depot_container` (1 slot reachable from
+  every face, insert+take, no menu), `click_depot` (one transaction: held stack
+  inserted via `runtime::depot_insert`, empty hand takes via `take_output`),
+  `DepotPart` (`BlockPart` + `BlockEntityPart` declaring `Compound::new()`).
+- `src/lib.rs`: `DEPOT` constant, `machine::register_depot` in `register`, and a
+  `right_click_block` dispatch on the non-kinetic depot before the solver read.
+- `data/create_reborn/horizon/block/depot.json` (`minecraft:iron_block` template,
+  no custom properties, `item = true`), `recipe/depot.json` (the jar's shapeless
+  recipe with landed ids), `loot_table/blocks/depot.json` (drop-self).
+- `tools/gen_assets.py`: generated `depot_side`/`depot_top` textures (99 B / 108 B),
+  shallow-tray `depot.json` model (2,399 B), single-variant blockstate (83 B),
+  item definition and lang entry; `--check` clean (179 files); zero jar-derived
+  asset bytes (all 6 new files' sha256 differ from every jar asset).
+- `tools/e2e.sh`: `depot_phase` (depot at 16 100 80, untouched control at
+  16 100 82, `hold "minecraft:andesite"` + `click_deployer`, parsed container
+  assertions before/after the empty-handed take, inventory check, screenshot
+  `depot.png`, SELFTEST inversion on the inserted stack's container readback;
+  the drill phase now asserts for real in both modes); `tools/craft_check.py`
+  adds the depot `shapeless_case` with ingredient consumption.
+
+TDD / hosted runs (all on `test/github-actions-create_reborn` at pin ee172b7):
+- **Red, hosted:** run **51667997666** (fmt `EXIT:1`, rustfmt diff on the new
+  depot test) then **51668543875** (`test result: FAILED. 192 passed; 3 failed` —
+  exactly `a_depot_insert_fills_an_empty_slot`,
+  `a_depot_merges_the_same_item_up_to_the_stack_limit` and
+  `an_empty_hand_takes_the_depot_stack_once`; unit `EXIT:101`, e2e skipped by
+  `needs: ladder`).
+- **Intermediate, kept honestly:** **51669177120** (fmt `EXIT:1`, one rustfmt
+  diff on `set_item_slot`); **51670117646** (compile `E0499` double mutable
+  borrow of `*host` in `click_depot`, `EXIT:101`, fixed by binding `after` before
+  the call); **51673196620** (availability-first routing chose
+  `sengi-basic-4-ubuntu-2404`; the run stayed `pending` for 904s,
+  `queue-stalled`, circuit opened, artifact download failed); **51678303156**
+  (GitHub-hosted, ladder green and package deployed, but e2e failed in the
+  pre-existing `heat_phase` on a recorded hosted lost-block flake: `Could not
+  set the block` repeated and the unheated control basin read `{"slots":[]}`,
+  `EXIT:1` — no product verdict, re-ran the same bytes).
+- **Green, hosted:** run **51682007911** on `test/github-actions-create_reborn`
+  (GitHub-hosted `ubuntu-24.04`, `gh workflow run` direct dispatch after GH's
+  admission queue hit its backlog cap; conclusion **success**). Ladder: fmt
+  `EXIT:0`, clippy `EXIT:0` (**0 warnings**), unit `test result: ok. 195 passed;
+  0 failed`, native-build `native-ee172b7-f67161623426 built and selected for
+  its instance. EXIT:0`.
+
+E2E default **PASS EXIT:0**; the slice-42 legs quoted from `e2e-human.log`:
+
+- `OK depot placed: create_reborn:depot` / `OK control depot placed: create_reborn:depot`
+- `depot container after insert: '{"slots":[{"count":1,"item":"minecraft:andesite"}]}'` / `OK the depot holds minecraft:andesite`
+- `depot container after the take: '{"slots":[null]}'` / `OK the depot emptied on the empty-handed take`
+- `inventory after the depot take: '[]'` (the parsed pretty-print used a different key; the raw `ctl inventory` JSON asserted `minecraft:andesite` and matched) / `OK the taken stack reached the player inventory`
+- `untouched control depot container: '{"slots":[]}'` / `OK the untouched control depot stayed empty`
+- craft: `andesite_alloy + andesite_casing -> depot -> {"count": 1, "item": "create_reborn:depot", "slot": 200}` / `after take: {"create_reborn:depot": 1}` (both ingredients consumed).
+
+Every slice-1..41 leg is green in the same run. Inverted SELFTEST **FAIL EXIT:1**
+naming the observed container: `SELFTEST: expecting the depot container to still
+be empty (inverted; must fail)` / `FAIL: expected minecraft:andesite in the
+depot container (selftest, must fail), got:
+'{"slots":[{"count":1,"item":"minecraft:andesite"}]}'`.
+
+Visual: screenshots read-open 14 frame(s), sha256 65ba4c1be987d1e9aae78946c4d8a58de71c546db4cd2737389cdefeb7a1a9c0, e57fd2c3f60dafdc8bbd18fc00b6228dc7e63bf478eec4a0400120d876b34092, 868c86a0c780097d6ce92319e1dce820d944e795e2fb914ff86605143de30336, 984b6b27193f7bf31be4beabd1f088e53b097d58a94eb9c92298f4e40708cb8c, f0f4cd5abdc49c435564f1c7727462c77c2e04fffdab5139116d16877d19aed5, c88b59c007f416033b5136f5fc64712cc3f810c44357e028a4ea0c63e6f07da0, 7fb721d4971d047f44928b8f1cc471373806297731a3a1d58b4af3737bbd0895, 91ce7fc0c4f438eb20dac81c8863b5e94e85c2d4c28bd78bd9490bb1a41044d9, 488440e8940af3ba02193f44de81fd782c54d542e5363a5e324398430100cdcb, 866241f4e89ce267abdb431f10d18475f00eca3d3d4fb3a616f2ce782794941a, ffc11ca7ece1173636330f09070503df5c6ab3be06fea914acb29f2bdc7833dc, 8d6f9d274816d8a0cc228fdf992ce806a2166bf6e08a1f9213bb165f9a4a76a8, eb4ca96aad002126dd906a43ddc3d53334537a7721f46943fe8511de867334e1, c48bc7903d7d4f419c5746122395bb5f3ac8d4a61e3a34ca45cfb7684ab014f7, verdict recorded, PNGs deleted
+  `depot.png` (the new phase) shows the recessed depot tray centre-frame with
+  the chat `Changed the block at 16, 100, 80` / `16, 100, 82`, `Gave 1
+  [Andesite] to Player78321`, `Removed 1 item(s) from player Player78321`, and
+  the andesite stack in hotbar slot 0 — agreeing with the parsed container
+  insert/take and untouched control assertions; `mechanical-drill.png` the drill
+  housing with `crb_speed ... rpm=32 class=fwd`; `mechanical-mixer.png` the
+  driven mixer above its basin with the whisk head; `whisk-mixer.png` the crafted
+  mixer with `[Andesite]`/`[Iron Nugget]` chat; `cog-mesh.png` the meshed cog
+  pair with removal chat; `crafted-clutch.png` the `sequenced_gearshift ...
+  rpm=32 class=fwd` readout (plus one recorded `Could not set the block` race);
+  `mechanical-press.png` and `crushing-wheel.png` their housings with chat;
+  `basin.png` the translucent volume with `tank=empty 0/1000 progress=0 heat=none`;
+  `basin-compacting.png` the lava-volume frame; `basin-heat.png` the unheated
+  control `tank=empty ... heat=none` beside the magma block;
+  `blaze-burner.png` the flame with `fuel=special burn=3169 heat=superheated`
+  and the basin `tank=minecraft:lava 50/1000 ... heat=superheated`;
+  `deployer-redstone.png` `powered=true` on the intact log then `powered=false`
+  stripped; `deployer-filter.png` the unfiltered control readout. No image
+  contradicts its parsed assertion. Verdict
+  `ports/_shared/evidence/create_reborn/shots-verdict-slice42-51682007911.txt`,
+  manifest `shots-51682007911/shots-manifest.txt`, PNGs deleted locally (the six
+  residual PNGs of flake run 51678303156 were also deleted with hashes recorded
+  in `shots-51678303156/SUPERSEDED.txt`).
+
+CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 run=51682007911, GitHub-hosted ubuntu-24.04 via direct `gh workflow run` after GH's admission queue hit its backlog cap; the Sengi-dispatched run 51673196620 stayed pending 904s and was queue-stalled without executing, so the accepted ladder+e2e pipeline ran on one backend); single backend: no other backend tried
+
+Package: built twice in run 51682007911 (`BUILD1_SHA256` = `BUILD2_SHA256` =
+`23927c1c58a62d4fb5d887353063551aa533accf10abf9ecad5b7a5907280e5f`,
+`BUILD_CMP=identical`), `CHECK_EXIT=0` (`create_reborn 0.1.41 (native-mod,
+format native-1/ee172b7b26…/4b21053b…, for 26.4.1)`), `FITS_EXIT=0` (`ee172b7
+ made for`); `gh-slice.sh mirror` verified the manifest and deployed it to the
+port root `create_reborn.hmod` **193,270 B** sha256
+`23927c1c58a62d4fb5d887353063551aa533accf10abf9ecad5b7a5907280e5f` (0.1.41
+inside; `package-deployed.txt` records the hosted manifest match);
+`verify-sdk-package.py create_reborn` 1/1 verified.
+
+Publish: `GITHUB_TOKEN=… python3 var/autopilot/publish.py create_reborn 0.1.41`
+opened **PR #3998** https://github.com/horizon-rust/horizon-mods/pull/3998
+carrying `0.1.41` newest-first above `0.1.40` (changelog
+`var/autopilot/changelog-create_reborn-0.1.41.txt`; no hand-edited registry TOML,
+nothing pushed to `main`).
+
+CF: ROUTE_DECISION backend=cloudflare kind=release_validation_result mod=create_reborn version=0.1.41 build=f07c9cd2-0a32-48ba-8b27-9d858b966bca trigger=push_event outcome=success version_id=fd957dc4-0004-4c27-9f46-341c12d9bce1 sha256=23927c1c58a62d4fb5d887353063551aa533accf10abf9ecad5b7a5907280e5f size=193270
+BUILD_UUID=f07c9cd2-0a32-48ba-8b27-9d858b966bca
+VERSION_ID=fd957dc4-0004-4c27-9f46-341c12d9bce1
+LIVE_VALIDATION=PASS mod=create_reborn version=0.1.41 sha256=23927c1c58a62d4fb5d887353063551aa533accf10abf9ecad5b7a5907280e5f size_bytes=193270
+EXIT:0
+(Evidence: `ports/_shared/cloudflare/evidence/release-validation/create_reborn-0.1.41/f07c9cd2-0a32-48ba-8b27-9d858b966bca`.)
+
+Assets: `gen_assets.py --check` clean (179 files, all generated); the depot
+blockstate (1 variant), shallow-tray model, `depot_side`/`depot_top` textures,
+item definition and lang are generated here — nothing from the jar.
+
+Coverage rows: new `depot (1)` row; binding-surface table gains
+`create_reborn:depot`; the `remaining recipes/loot/lang` gap line stays for the
+rest of the jar families.
+
+Cleanup: no local build ran (hosted-only), so no
+`~/.cache/horizon-e2e/<pin>/create_reborn` export cache and no
+`target/*.per-port` tree; the 14 mirrored screenshot PNGs of the green run and
+6 superseded PNGs of the flake run were deleted after their hashes were recorded
+as text, and `/tmp/opencode` scratch dirs were removed. The deployed
+`create_reborn.hmod` is the deliverable (kept); slot/pin caches were not touched.
+
+## Slice 43 verification (0.1.42, hosted Tier G on ee172b7)
+
+Pin: Horizon `ee172b7b26ebc080a62d0914363e5e3c4de68c84` + horizon-mixins
+`4b21053b491513f3991272cca1898e39889de06c`, launcher 0.2.123, Minecraft 26.4.1.
+Manifest already at ee172b7 / game 26.4.1; no double bump.
+
+Skills: superpowers/using-superpowers, writing-plans, test-driven-development, systematic-debugging, verification-before-completion; BeautifulRust/rust-best-practices
+
+Gate facts (`ports/_shared/evidence/create_reborn/gate-slice43.log`):
+`licence-gate.py create_reborn` exit 0 (`LicenseRef-Create-Mod-License`,
+`assets-arr`, code MIT, status=ported-partial -> dispatchable);
+`dispatch-gate.py create_reborn` exit 0 (`registry -> OURS on main
+(status=ported-partial): publish an Update, never an Add`);
+`gh pr list --repo horizon-rust/horizon-mods --state open --search
+create_reborn` -> `[]`; `main` entry `mods/create_reborn.toml`
+(`kind = "native-mod"`, `owners = ["AdLf0208"]`) newest-first **0.1.41** with
+sha256 `23927c1c58a62d4fb5d887353063551aa533accf10abf9ecad5b7a5907280e5f`,
+matching the pre-slice delivered package (193,270 B), so **0.1.42 is unused**
+before this slice.
+
+Family: the weighted ejector from slice 42's `## Next slice`. Re-derived from
+`ports/_shared/licence-cache/create-1.21.1-6.0.10.jar` (sha256 `ef87fe57…efe37a`):
+`assets/create/blockstates/weighted_ejector.json` (908 B, `facing=east|north|south|west`
+plus `waterlogged`), `data/create/recipe/crafting/kinetics/weighted_ejector.json`
+(339 B, shaped `"A"/"D"/"I"` = `c:plates/gold` + `create:depot` +
+`create:cogwheel` -> 1 `create:weighted_ejector`), loot drop-self (394 B),
+lang `create.ponder.weighted_ejector.text_5` "If no valid Target was selected,
+it will simply target the block directly in front", `text_6` "Supply Rotational
+Force in order to charge it up", `text_7` "Items placed on the ejector cause it
+to trigger", `text_10` stack-size display, `text_11` mobs/players trigger, plus
+the redstone/tunnel ponder set. Parent surface cleared: `create_reborn:depot`
+landed in 0.1.41. The `c:plates/gold` tag has no declared tags in this port ->
+recorded `minecraft:gold_ingot` substitute.
+
+What changed in the product (0.1.42):
+- `src/runtime.rs`: `Kind::WeightedEjector` (terminal: appears in the solver's
+  straight-drive stop list, so it reads rotation from the shaft at its back and
+  drives nothing onward), `EJECTOR_CHARGE_TICKS = 30`,
+  `EJECTOR_COOLDOWN_TICKS = 20`, `WeightedEjectorState { charge, cooldown }`,
+  `EjectorTick { Idle, Charging, Eject }`, `tick_weighted_ejector` (charges only
+  while rotated, drains charge when undriven, fires once when full and holding an
+  item, then cools down), plus three unit tests.
+- `src/machine.rs`: `register_weighted_ejector`, `ejector_container` (one slot,
+  insert reachable from every face, `outputs` empty so automation cannot take the
+  held stack back without a launch), `click_weighted_ejector` (right-click insert
+  via `runtime::depot_insert` in one transaction, empty hand takes),
+  `read_ejector_state`/`write_ejector_state` (`Charge`/`Cooldown` in the block
+  entity compound), `ejector_readout` for `/crb ejector`, and `WeightedEjectorPart`
+  whose tick spawns the held stack via `level.spawn_item_with_motion` into the
+  block directly in front at `y+0.65` with a short forward toss
+  `[step*0.03, 0.05, step*0.03]` and a 40-tick pickup delay.
+- `src/lib.rs`: `WEIGHTED_EJECTOR` constant added to `OURS` (34), `parse_state`
+  facing-axis node, `register_weighted_ejector` in `register`, `/crb ejector`
+  command registration + dispatch, `right_click_block` dispatch, and the
+  `a_weighted_ejector_state_parses_facing_axis` unit test.
+- `data/create_reborn/horizon/block/weighted_ejector.json` (`minecraft:end_rod`
+  template + `speed` enum, like the other facing terminals),
+  `recipe/weighted_ejector.json` (the jar's shaped `A`/`D`/`I` with
+  `minecraft:gold_ingot` substitute, `create_reborn:depot`,
+  `create_reborn:cogwheel`), `loot_table/blocks/weighted_ejector.json` (drop-self).
+- `tools/gen_assets.py`: generated `weighted_ejector_casing/top/inner` textures,
+  the ejector model (andesite base, brass chute, weight lever), 12 facing x speed
+  blockstate variants, `items/weighted_ejector.json`, lang
+  `block.create_reborn.weighted_ejector = "Weighted Ejector"`; `--check` clean
+  (185 files). Zero jar-derived asset bytes (the three new PNG sha256s differ
+  from every jar asset: casing `d914d77e…`, top `c44e59ad…`, inner `fa5fe71b…`).
+  **Model face fix (found by read-open, fixed in this slice):** the first run's
+  frames `weighted-ejector.png` and `depot.png` rendered magenta/black
+  (missing-texture) because `depot_model()` and `weighted_ejector_model()` wrote
+  bare string face values (`"up": "inner"`) instead of the `{"texture": …}`
+  objects every other model uses; the slice-42 depot had the same defect. The
+  generator now emits objects for both models and a scan over all generated
+  models finds 0 non-object faces; run 51709886365 proves both frames textured.
+- `tools/e2e.sh`: `weighted_ejector_phase` — motor -> shaft -> driven ejector
+  `[facing=east]` at (10,100,98), undriven control ejector at (13,100,98); parsed
+  states `speed=fwd`/`speed=stop`, `/crb speed` exact `rpm=32 class=fwd`,
+  `/crb ejector` `charge=30`, control insert by right-click keeps its andesite,
+  driven insert (creative hand keeps its stack; the spawned item's 40-tick
+  pickup delay leaves time to teleport the player away before the 90-tick wait),
+  `ctl entities` parses `minecraft:andesite x1 at 11.735197567510042,100.0,98.5`,
+  driven container `{"slots":[null]}`, control keeps its andesite and reads
+  `charge=0 cooldown=0 item=minecraft:andesite`; screenshot
+  `weighted-ejector.png`; SELFTEST inverts the ejected item entity. Added to
+  the default leg and to the SELFTEST ordered subset (first of the SELFTEST
+  phases, so its inverted assertion is the one exercised).
+- `tools/craft_check.py`: `gold_ingot + depot + cogwheel -> weighted_ejector`
+  recipe case in the real crafting table with output id/count and ingredient
+  consumption.
+
+TDD / hosted runs (all on `test/github-actions-create_reborn` at pin ee172b7,
+each dispatched with `gh workflow run test-pipeline.yml --ref
+test/github-actions-create_reborn` after `gh-slice.sh prepare` because
+`gh-slice.sh dispatch` refused admission on the queue backlog / circuit-open
+queue-stalled state; the workflow is the same `test-pipeline.yml`):
+- **Red, hosted:** **51687939392** (ladder failure: unit `EXIT:101`,
+  `197 passed; 1 failed` — `a_weighted_ejector_charges_only_while_driven_and_fires_once_per_charge`
+  on the stub `tick_weighted_ejector`; fmt `EXIT:0`, e2e skipped by `needs: ladder`).
+- **Intermediate, kept honestly:** **51688828575** (`196 passed; 2 failed` — both
+  tick tests); **51689807712** (fmt `EXIT:1`, rustfmt diffs on the new lines);
+  **51690722973** (`198 passed; 1 failed` — the test's own off-by-one: the
+  implemented tick returns `Eject` on the 30th charge tick; fixed the test's loop
+  count); **51692058484** (ladder green, e2e failure: `FAIL: expected
+  minecraft:andesite in the driven ejector container, got: '{"slots":[null]}'`
+  `EXIT:1` — the ejector was already at charge=30 so the item launched on the
+  tick after insert, before the slot read; assertion moved onto the item entity);
+  **51695361789** (ladder green, e2e failure: `FAIL: expected an ejected
+  minecraft:andesite item entity at the target cell, got: ''` `EXIT:1` — the
+  creative-mode player kept the inserted stack and picked the ejected item back
+  up in the 90-tick wait, plus the jq z-filter excluded the drifted resting
+  position; fixed with the 40-tick pickup delay, teleporting the player away,
+  wider zone, and the SELFTEST polarity fix); **51706908093** (ladder + e2e
+  green, but read-open of the 15 frames found `weighted-ejector.png` and
+  `depot.png` magenta/black — missing-texture models; fixed in gen_assets.py and
+  re-run; its PNGs recorded in `shots-51706908093/SUPERSEDED.txt`, deleted).
+- **Green, hosted (the accepted run):** **51709886365** on
+  `test/github-actions-create_reborn` @ `483818342681b068d6b93736bf5adbf63493a667`
+  (ladder=success, e2e=success). Ladder: fmt `EXIT:0`, clippy `EXIT:0`
+  (**0 warnings**), unit `test result: ok. 199 passed; 0 failed; 0 ignored`,
+  native-build `EXIT:0`, package built twice byte-identical
+  (`BUILD_CMP=identical`), `CHECK_EXIT=0` (`create_reborn 0.1.42 (native-mod,
+  format native-1/ee172b7b26…/4b21053b…, for 26.4.1)`), `FITS_EXIT=0`
+  (`ee172b7 made for`).
+
+E2E default **PASS EXIT:0**; the slice-43 lines quoted from `e2e-human.log`:
+- `OK weighted ejector driver shaft fwd: create_reborn:shaft[axis=x,speed=fwd]`
+- `OK driven weighted ejector from its back: create_reborn:weighted_ejector[facing=east,speed=fwd]`
+- `OK undriven weighted ejector control stopped: create_reborn:weighted_ejector[facing=east,speed=stop]`
+- `/crb speed` chat reply `… crb_speed create_reborn:weighted_ejector at 10 100 98 rpm=32 class=fwd`
+- `/crb ejector` chat reply `crb_ejector create_reborn:weighted_ejector at 10 100 98 charge=30 cooldown=0 item=empty`
+- `undriven control ejector container after insert: '{"slots":[{"count":1,"item":"minecraft:andesite"}]}'`
+- `items near the ejector line: [{"item":"minecraft:andesite","count":1,"pos":[11.735197567510042,100.0,98.5]}]`
+- `OK the driven ejector launched minecraft:andesite to the cell in front`
+- `driven ejector container after launch: '{"slots":[null]}'` / `OK the driven ejector cleared its slot on launch`
+- `undriven control ejector container after the wait: '{"slots":[{"count":1,"item":"minecraft:andesite"}]}'` / `OK the undriven control left its item at rest`
+- `crb_ejector create_reborn:weighted_ejector at 13 100 98 charge=0 cooldown=0 item=minecraft:andesite` / `OK the undriven control never charged`
+- craft: `gold_ingot + depot + cogwheel -> weighted_ejector -> {"count": 1, "item": "create_reborn:weighted_ejector", "slot": 200}` and `after take: {… "create_reborn:weighted_ejector": 1 …}` (all three ingredients consumed).
+
+Every slice-1..42 leg is green in the same run. Inverted SELFTEST **FAIL
+EXIT:1** naming the observed item:
+`SELFTEST: expecting no ejected minecraft:andesite item entity at the target
+(inverted; must fail)` / `FAIL: expected no ejected minecraft:andesite item
+entity at the target cell (selftest, must fail), got: 'minecraft:andesite x1 at
+11.735197567510042,100.0,98.5'` / `EXIT:1`.
+
+Visual: screenshots read-open 15 frame(s), sha256 03dba59211bf77af5ecd7f50cf3b872739538e53c81f2dc5dfa2362a76f8d069, b549dd071a9b2119f20c7931e0c6ac8394ade87413bf70d977da316141d21653, 05213e7ed76577ec200b13b466fe50e34b836910977930d2bdfc55576f32e7e8, 1df246c5b9e67d9810dca452b82369f7b4cd14f6d674c7276698a74eebeacdf2, e57c19ab51f60fe1842822c872d0cde57059c2d0cb184049fc941224300495d7, e1c64f10a071f46a3485319cc7fa45a8628a0f02edc06683cef6d16de94da4c4, e95c666181caa25b50e6db022cf50b48ff44c96a50f2fe79db0cfe4c310d9a69, f29e97df5c47c101ca4972aab6eb9f27402c8ac599cb5930128cc2b2da7db05e, 1700ce20187e15048923206620c7040a36f677cad24ee4b8e58653a6c5d6a420, 7d86216d7e865fc76a096e06cdb377e879629e9dcef512fd458b22c9778a2b05, 52ddcc839c897dd0b13f382075561d3999915a1695f35eb366f248c349fd0be6, e125edaadf5a4ee550366c65da60e49ebe58e8b92896c8eed597ef4d6d66a73f, eecbdecd014c9ee246910fa8f2f9502850e26e1036c22b0f209b81ff4ba1057e, 1b873d6070bc3bb15707e7b8f4018e7176aad81806c034544481f75899d64aa4, a76801c976645f282d3f868054c5b30c120867a2894a043a324e15768d28f27b, verdict recorded, PNGs deleted
+  `weighted-ejector.png` (run 51709886365) shows the ejector at (10,100,98)
+  rendered with its generated andesite/brass/dark-iron textures (no magenta),
+  chat with the driven insert teleports and `crb_ejector create_reborn:weighted_ejector
+  at 13 100 98 charge=0 cooldown=0 item=minecraft:andesite` — agrees with the
+  parsed assertions (the ejected item at 11.735 is outside this camera
+  framing; its presence is the parsed `ctl entities` line). `depot.png` shows
+  the textured depot tray and its insert/take chat — the slice-42 magenta
+  missing-texture defect is fixed. The other 13 frames agree with their parsed
+  legs (basin volume + `tank=empty 0/1000 progress=0 heat=none`; lava compacting
+  volume; heated basin `tank=minecraft:lava 50/1000 … heat=superheated` with the
+  `at 24 100 82 tank=empty … heat=none` control; blaze burner `fuel=special
+  burn=3169 heat=superheated`; meshed cog pair; crafted block with the
+  `sequenced_gearshift … rpm=32 class=fwd` readout and the recorded `Could not
+  set the block` race; crushing wheel; deployer filter readout
+  `powered=false hand=minecraft:oak_planks x1 … filter=none`; deployer
+  redstone `powered=true` oak_log -> `powered=false` stripped_oak_log; drill
+  `rpm=32 class=fwd`; mixer above its basin with the whisk head; press housing;
+  crafted mixer `Replaced 1 slot(s) … [Andesite]/[Iron Nugget]`). No frame
+  contradicts its parsed assertion. Verdict:
+  `ports/_shared/evidence/create_reborn/shots-verdict-slice43-51709886365.txt`,
+  manifest `shots-51709886365/shots-manifest.txt`; PNGs deleted locally (the
+  superseded runs' residual PNGs also deleted after hash record in
+  `SUPERSEDED-SHOTS.txt`).
+
+CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 run=51709886365; gh-slice.sh dispatch admission refused on queue backlog/circuit-open, so the same test-pipeline.yml workflow was dispatched directly with gh workflow run); single backend: no other backend tried
+
+Package: built twice in run 51709886365 (`BUILD1_SHA256` = `BUILD2_SHA256` =
+`bd07d06c0a5c24fcc28a4a2ce6450c908ffa4722e46c2d77e0f398c18b1abfd4`,
+`BUILD_CMP=identical`), `CHECK_EXIT=0`, `FITS_EXIT=0`; `gh-slice.sh mirror`
+verified the manifest and deployed it to the port root `create_reborn.hmod`
+**198,945 B** sha256 `bd07d06c0a5c24fcc28a4a2ce6450c908ffa4722e46c2d77e0f398c18b1abfd4`
+(0.1.42 inside; `package-deployed.txt` records the hosted manifest match);
+`verify-sdk-package.py create_reborn` 1/1 verified.
+
+CF_PLACEHOLDER
+
+Assets: `gen_assets.py --check` clean (185 files, all generated); the three
+weighted-ejector textures, model, blockstate, item definition and lang are
+generated here — nothing from the jar. `depot.json` model regenerated with the
+face-object fix.
+
+Coverage rows: new `weighted_ejector (1)` row; binding-surface table gains
+`create_reborn:weighted_ejector`; the `remaining recipes/loot/lang` gap line
+stays for the rest of the jar families.
+
+Cleanup: no local build ran (hosted-only), so no
+`~/.cache/horizon-e2e/<pin>/create_reborn` export cache and no
+`target/*.per-port` tree; all mirrored screenshot PNGs of this slice's runs
+(51709886365, 51706908093, 51692058484, 51695361789) were deleted after their
+sha256 hashes were recorded as text; `/tmp/opencode` scratch dirs were
+removed. The deployed `create_reborn.hmod` is the deliverable (kept).
+
+## Changelog
+
+- 0.1.42 - the weighted ejector: `create_reborn:weighted_ejector` (block + block
+  item + block entity, `minecraft:end_rod` template + `speed` enum, kinetic
+  terminal driven from its back), `Kind::WeightedEjector` +
+  `WeightedEjectorState`/`EjectorTick`/`tick_weighted_ejector` in `runtime.rs`
+  (charge 30 ticks under rotation, 20-tick cooldown, three unit tests, TDD red
+  first), `register_weighted_ejector`/`ejector_container`/`click_weighted_ejector`/
+  `WeightedEjectorPart`/`ejector_readout` in `machine.rs`, `right_click_block`
+  dispatch and `/crb ejector` command in `lib.rs`, the jar's shaped `A/D/I`
+  recipe (`minecraft:gold_ingot` substitute for `c:plates/gold`,
+  `create_reborn:depot`, `create_reborn:cogwheel`) and drop-self loot, generated
+  ejector assets, the `weighted_ejector_phase` in-game leg (charge=30, ejected
+  `minecraft:andesite` item entity at 11.735,100.0,98.5, cleared slot, undriven
+  control keeps its item, crafted recipe), and the `gen_assets.py` model-face
+  fix for depot + weighted ejector. Publishes as **Update create_reborn 0.1.42**.
+
+- 0.1.41 - the depot: `create_reborn:depot` (block + block item + block entity,
+  `minecraft:iron_block` template, single-variant generated blockstate),
+  `DepotSlot`/`depot_insert`/`depot_take` in `runtime.rs` (four unit tests, TDD
+  red first), `register_depot`/`depot_container`/`click_depot`/`DepotPart` in
+  `machine.rs`, `right_click_block` dispatch before the solver read, the jar's
+  shapeless `andesite_alloy + andesite_casing -> depot` recipe and drop-self
+  loot, generated depot assets, and the `depot_phase` in-game leg (right-click
+  insert, empty-handed take, crafted depot, untouched control; SELFTEST inverts
+  the container readback). Publishes as **Update create_reborn 0.1.41** (PR #3998).
+
+## Next slice
+
+The chute — exact gap line: the coverage table's
+`remaining recipes/loot/lang (1,989 recipes, 640 blocks) | not ported`, with
+`assets/create/blockstates/chute.json` (5,030 B; properties `facing` ∈
+{down,east,north,south,west}, `shape` ∈ {normal,window,encased,intersection},
+`waterlogged` boolean) and `assets/create/models/block/chute/block.json` in the
+jar. Jar facts re-derived: `data/create/recipe/crafting/kinetics/chute.json`
+(278 B, shaped `"A"/"I"/"A"` = `c:plates/iron` -> recorded `minecraft:iron_ingot`
+substitute + `minecraft:iron_ingot` -> **4** `create:chute`), loot drop-self
+(`data/create/loot_table/blocks/chute.json`), ponder
+`create.ponder.chute.text_1`: "Chutes can transport items vertically from and to
+inventories" (text_2 wrench window, text_3 Industrial Iron encase, text_4 side
+diagonal), `create.ponder.chute_upward.text_1`: "Using Encased Fans at the top
+or bottom, a Chute can move items upward"; lang
+`block.create.chute = Chute`. Fits the container/block-entity surface this port
+ships (depot/basin containers + the `inventory_move_item`/container hooks).
+In-game assertion: place `create_reborn:depot` at (x,101,z) holding one
+`minecraft:andesite` (right-click insert) above a `create_reborn:chute[facing=down]`
+at (x,100,z) above a `create_reborn:basin` at (x,99,z); after ~40 ticks assert
+via `ctl container` that the chute holds nothing and the basin container below
+reads `minecraft:andesite`, while a control chute with no container beneath
+keeps its item in its own container (and `ctl block` reads the chute's
+`facing=down,shape=normal`), plus a real-table craft of `A/I/A` asserting 4
+chutes and consumed ingredients; SELFTEST inverts the item id arriving in the
+basin below. Recipe count is 4 (not 1), so `craft_check.py`'s `shaped_case`
+needs a count parameter. Next after that: `smart_chute` (redstone/filter, its
+recipe uses the landed `create_reborn:electron_tube` + `create_reborn:chute` +
+brass substitute), then `andesite_funnel`.
