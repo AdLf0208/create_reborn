@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [ "A", "D", "I" ],
+  "key": {
+    "A": "minecraft:gold_ingot",
+    "D": "create_reborn:depot",
+    "I": "create_reborn:cogwheel"
+  },
+  "result": { "id": "create_reborn:weighted_ejector", "count": 1 },
+  "category": "misc",
+  "group": ""
+}

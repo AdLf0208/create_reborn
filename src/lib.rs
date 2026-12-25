@@ -76,11 +76,12 @@ const MECHANICAL_SAW: &str = "create_reborn:mechanical_saw";
 const MECHANICAL_DRILL: &str = "create_reborn:mechanical_drill";
 const DEPLOYER: &str = "create_reborn:deployer";
 const DEPOT: &str = "create_reborn:depot";
+const WEIGHTED_EJECTOR: &str = "create_reborn:weighted_ejector";
 /// The wrench item: its click flips a deployer's mode instead of entering the hand.
 const WRENCH: &str = "create_reborn:wrench";
 const WATER: &str = "minecraft:water";
 /// Every block id this mod solves over.
-const OURS: [&str; 33] = [
+const OURS: [&str; 34] = [
     SHAFT,
     COGWHEEL,
     MOTOR,
@@ -114,6 +115,7 @@ const OURS: [&str; 33] = [
     DEPLOYER,
     BASIN,
     MIXER,
+    WEIGHTED_EJECTOR,
 ];
 /// Largest network one solve walks. Slice-1 networks are a handful of blocks;
 /// the cap keeps a stray motor in a huge build from stalling a tick pass.
@@ -435,6 +437,18 @@ fn parse_state(text: &str) -> Option<Live> {
             // drives nothing onward.
             kind: Kind::Mixer,
             axis: axis_of(&get),
+        },
+        WEIGHTED_EJECTOR => Node {
+            pos: [0, 0, 0],
+            // Driven coaxially from its back along its facing axis (like the
+            // drill): a terminal that charges from rotational force and
+            // launches held items to the block in front, driving nothing onward.
+            kind: Kind::WeightedEjector,
+            axis: match get("facing").as_str() {
+                "east" | "west" => Axis::X,
+                "up" | "down" => Axis::Y,
+                _ => Axis::Z,
+            },
         },
         MOTOR => {
             let axis = match get("facing").as_str() {
@@ -836,6 +850,7 @@ impl Hooks for Mod {
         machine::register_drill(r, context);
         machine::register_deployer(r, context);
         machine::register_depot(r, context);
+        machine::register_weighted_ejector(r, context);
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -862,6 +877,9 @@ impl Hooks for Mod {
         ));
         event.commands.push(Command::new(
             "crb deployer filter <x:integer> <y:integer> <z:integer>",
+        ));
+        event.commands.push(Command::new(
+            "crb ejector <x:integer> <y:integer> <z:integer>",
         ));
     }
 
@@ -1088,6 +1106,10 @@ impl Hooks for Mod {
         if live.name == MECHANICAL_DRILL && machine::click_drill(host, level, pos, event) {
             return Flow::Cancel;
         }
+        if live.name == WEIGHTED_EJECTOR && machine::click_weighted_ejector(host, level, pos, event)
+        {
+            return Flow::Cancel;
+        }
         if !matches!(
             live.node.kind,
             Kind::Clutch
@@ -1203,7 +1225,11 @@ impl Hooks for Mod {
         let ["crb", verb, x, y, z] = words.as_slice() else {
             return Flow::Continue;
         };
-        if !["speed", "stress", "fan", "deployer", "basin", "burner"].contains(verb) {
+        if ![
+            "speed", "stress", "fan", "deployer", "basin", "burner", "ejector",
+        ]
+        .contains(verb)
+        {
             return Flow::Continue;
         }
         let (Ok(x), Ok(y), Ok(z)) = (x.parse::<i32>(), y.parse::<i32>(), z.parse::<i32>()) else {
@@ -1271,6 +1297,15 @@ impl Hooks for Mod {
                 Some(reply) => event.replies.push(Text::literal(reply)),
                 None => event.replies.push(Text::literal(format!(
                     "crb_burner refused: no blaze burner at {x} {y} {z}"
+                ))),
+            }
+            return Flow::Cancel;
+        }
+        if *verb == "ejector" {
+            match machine::ejector_readout(&mut *host, level, pos) {
+                Some(reply) => event.replies.push(Text::literal(reply)),
+                None => event.replies.push(Text::literal(format!(
+                    "crb_ejector refused: no weighted ejector at {x} {y} {z}"
                 ))),
             }
             return Flow::Cancel;
@@ -1591,5 +1626,17 @@ mod tests {
         assert_eq!(live.name, DEPLOYER);
         assert_eq!(live.node.kind, Kind::Deployer);
         assert_eq!(live.node.axis, Axis::X);
+    }
+
+    #[test]
+    fn a_weighted_ejector_state_parses_facing_axis() {
+        let live =
+            parse_state("create_reborn:weighted_ejector[facing=east,speed=fwd]").expect("kinetic");
+        assert_eq!(live.name, WEIGHTED_EJECTOR);
+        assert_eq!(live.node.kind, Kind::WeightedEjector);
+        assert_eq!(live.node.axis, Axis::X);
+        let up =
+            parse_state("create_reborn:weighted_ejector[facing=up,speed=stop]").expect("kinetic");
+        assert_eq!(up.node.axis, Axis::Y);
     }
 }

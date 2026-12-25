@@ -2597,3 +2597,213 @@ impl BlockEntityPart for DepotPart {
         Some(Compound::new())
     }
 }
+
+/// The weighted ejector's single held stack slot.
+const EJECTOR_SLOT: usize = 0;
+const EJECTOR_SLOTS: usize = 1;
+/// Saved compound keys for the charge and post-ejection cooldown.
+const EJECTOR_CHARGE: &str = "Charge";
+const EJECTOR_COOLDOWN: &str = "Cooldown";
+
+/// Declares the block entity type and container of
+/// `create_reborn:weighted_ejector` and attaches the part.
+pub fn register_weighted_ejector(r: &mut dyn Registrar, context: &RegistrationContext) {
+    let block = r.block_key(crate::WEIGHTED_EJECTOR);
+    r.block_container(&block, ejector_container());
+    let kind = r
+        .block_entity_type("weighted_ejector")
+        .blocks(&["weighted_ejector"])
+        .build();
+    if let Err(error) = r.block_entity_part(&kind, WeightedEjectorPart) {
+        context.refuse(&format!(
+            "create_reborn: the weighted ejector block entity part was refused: {error}"
+        ));
+    }
+}
+
+/// The ejector's container: one stack inserted from any face (or by hand);
+/// there are no output slots so automation cannot take the held stack back
+/// without the ejector launching it.
+fn ejector_container() -> ModContainer {
+    ModContainer {
+        slots: EJECTOR_SLOTS,
+        faces: std::array::from_fn(|_| vec![EJECTOR_SLOT]),
+        inputs: vec![EJECTOR_SLOT],
+        outputs: Vec::new(),
+        menu: None,
+    }
+}
+
+/// A right click on the ejector: a held stack goes into its single slot, an
+/// empty hand takes it back (jar ponder text_7: "Items placed on the ejector
+/// cause it to trigger").
+pub fn click_weighted_ejector(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    pos: [i32; 3],
+    event: &RightClickBlockEvent<'_>,
+) -> bool {
+    let Some(entity) = host.block_entity(level, pos) else {
+        return false;
+    };
+    let click = &event.click;
+    let Some(held) = click.stack.filter(|stack| stack.count() > 0) else {
+        return take_output(host, entity, event, EJECTOR_SLOT, EJECTOR_SLOTS);
+    };
+    let incoming = entry_of(held, &*host);
+    let limit = host.max_stack_size(held.item()).unwrap_or(64).min(64);
+    let hand = ItemPlace::PlayerHand {
+        player: click.player,
+        hand: click.hand,
+    };
+    host.transaction(|host, tx| -> Result<bool, ()> {
+        let current = entity
+            .item_slot(&*host, EJECTOR_SLOT as u32)
+            .map_err(|_| ())?
+            .map(|stack| entry_of(&stack, &*host));
+        let mut slot = current;
+        let leftover = runtime::depot_insert(&mut slot, Some(&incoming), limit);
+        let count = held.count() - leftover.map_or(0, |(_, n)| n);
+        if count == 0 {
+            return Ok(false);
+        }
+        let taken = hand.extract(&mut *host, tx, &ItemResource::of(held), count);
+        if taken != count {
+            return Err(());
+        }
+        let after = stack_of(slot.as_ref(), host);
+        entity
+            .set_item_slot(&mut *host, tx, EJECTOR_SLOT as u32, after)
+            .map_err(|_| ())?;
+        let _ = entity.set_changed(&mut *host);
+        Ok(true)
+    })
+    .unwrap_or(false)
+}
+
+/// The ejector's saved state: charge and cooldown from its compound.
+fn read_ejector_state(saved: &Tag) -> runtime::WeightedEjectorState {
+    let mut state = runtime::WeightedEjectorState::default();
+    if let Some(Tag::Int(charge)) = saved.get(EJECTOR_CHARGE) {
+        state.charge = i64::from(*charge).max(0);
+    }
+    if let Some(Tag::Int(cooldown)) = saved.get(EJECTOR_COOLDOWN) {
+        state.cooldown = i64::from(*cooldown).max(0);
+    }
+    state
+}
+
+/// Writes the ejector's saved charge and cooldown back to its compound.
+fn write_ejector_state(saved: &mut Tag, state: &runtime::WeightedEjectorState) {
+    if let Tag::Compound(map) = saved {
+        map.insert(EJECTOR_CHARGE.into(), Tag::Int(state.charge as i32));
+        map.insert(EJECTOR_COOLDOWN.into(), Tag::Int(state.cooldown as i32));
+    }
+}
+
+/// `/crb ejector <x> <y> <z>`: the live charge and cooldown and held stack.
+pub fn ejector_readout(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    pos: [i32; 3],
+) -> Option<String> {
+    let text = level
+        .block_state(&*host, pos)
+        .and_then(|state| host.block_state_string(state))?;
+    if crate::block_name(&text) != crate::WEIGHTED_EJECTOR {
+        return None;
+    }
+    let entity = host.block_entity(level, pos)?;
+    let saved = Tag::Compound(entity.data(&*host).unwrap_or_default());
+    let state = read_ejector_state(&saved);
+    let item = entity
+        .item_slot(&*host, EJECTOR_SLOT as u32)
+        .ok()
+        .flatten()
+        .map_or("empty".to_owned(), |stack| stack.item().id(&*host));
+    let at = format!("{} {} {}", pos[0], pos[1], pos[2]);
+    Some(format!(
+        "crb_ejector create_reborn:weighted_ejector at {at} charge={} cooldown={} item={item}",
+        state.charge, state.cooldown
+    ))
+}
+
+/// The weighted ejector block entity: it charges from rotational force and
+/// launches its held stack as an item entity to the block in front (jar ponder
+/// text_5: "If no valid Target was selected, it will simply target the block
+/// directly in front").
+struct WeightedEjectorPart;
+
+#[mod_api::horizon_part]
+impl BlockPart for WeightedEjectorPart {}
+
+#[mod_api::horizon_part]
+impl BlockEntityPart for WeightedEjectorPart {
+    fn block_entity(
+        &self,
+        _level: LevelSide,
+        _event: &mut BlockEntityEvent<'_>,
+    ) -> Option<Compound> {
+        Some(Compound::new())
+    }
+
+    fn block_entity_ticks(&self, _host: &dyn Host, event: &mut BlockEntityTicksEvent<'_>) {
+        event.ticks = true;
+    }
+
+    fn block_entity_tick(&self, host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'_>) {
+        if event.entity.items.len() != EJECTOR_SLOTS {
+            event.entity.items.resize(EJECTOR_SLOTS, None);
+        }
+        let pos = event.pos;
+        let Some(level) = host.level(host.dimension()) else {
+            return;
+        };
+        let Some(own_state) = level.block_state(&*host, pos) else {
+            return;
+        };
+        let Some(own_text) = host.block_state_string(own_state) else {
+            return;
+        };
+        let Some(live) = crate::parse_state(&own_text) else {
+            return;
+        };
+        let rotating = !live.speed.is_empty() && live.speed != "stop";
+        let mut saved = Tag::Compound(std::mem::take(&mut event.entity.nbt));
+        let mut state = read_ejector_state(&saved);
+        let before = state.clone();
+        let tick =
+            runtime::tick_weighted_ejector(&mut state, rotating, event.entity.items[0].is_some());
+        if tick == runtime::EjectorTick::Eject
+            && let Some(step) = facing_step(facing_of(&own_text))
+            && let Some(stack) = event.entity.items[EJECTOR_SLOT].take()
+        {
+            let target = [pos[0] + step[0], pos[1] + step[1], pos[2] + step[2]];
+            // Launch into the target cell with a short forward toss (no
+            // bounce into the next chunk; the item comes to rest in or just
+            // ahead of the cell directly in front). A 40-tick pickup delay is
+            // the engine's own player-toss delay, so the launched stack is not
+            // grabbed straight back out of the air.
+            let motion = [f64::from(step[0]) * 0.03, 0.05, f64::from(step[2]) * 0.03];
+            let _ = level.spawn_item_with_motion(
+                host,
+                f64::from(target[0]) + 0.5,
+                f64::from(target[1]) + 0.65,
+                f64::from(target[2]) + 0.5,
+                stack,
+                motion,
+                40,
+            );
+        }
+        let changed = state != before || tick == runtime::EjectorTick::Eject;
+        if changed {
+            write_ejector_state(&mut saved, &state);
+        }
+        if let Tag::Compound(nbt) = saved {
+            event.entity.nbt = nbt;
+        }
+        if !changed {
+            *event.reply = BlockEntityTickReply::Unchanged;
+        }
+    }
+}

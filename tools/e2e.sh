@@ -62,7 +62,11 @@
 # driven from its back whose block entity breaks the block it faces and
 # collects its drops): stone -> air plus minecraft:cobblestone in its container,
 # with an undriven control leaving its stone, and the SELFTEST inversion moves
-# onto the broken-block id.
+# onto the broken-block id. Slice 43 adds the weighted ejector (a terminal
+# driven from its back that charges from rotational force and launches the
+# stack placed on it as an item entity into the cell directly in front, proved
+# against an undriven control that keeps its item and never charges; the
+# SELFTEST inversion moves onto the ejected item entity id/position).
 #
 # Layout at y=100 in The End (no ambient spawns):
 #   (0,100,0) creative_motor[facing=east]  -- driver, +32 RPM along x
@@ -103,8 +107,8 @@ fi
 SELFTEST=${SELFTEST:-0}
 EXPECT_MOD=${EXPECT_MOD:-1}
 
-CLONE=/home/adlf/Desktop/all_the_mods_10_rust_rewrite
-PORT=$CLONE/ports/create_reborn
+CLONE=${CLONE:-$PWD}
+PORT=${PORT:-$CLONE}
 GAME=${GAME:-$HOME/.cache/crb-e2e-root/exports/create_reborn/horizon-client}
 CTL=${CTL:-/home/adlf/Desktop/all_the_mods_10_rust_rewrite/ports/_shared/bin/horizon-ee172b7/horizon-ctl}
 RES=${RES:-${HORIZON_RES:-/home/adlf/Desktop/horizon/.local/horizon-client/26.4.1}}
@@ -1734,6 +1738,109 @@ depot_phase() {
     fi
 }
 
+# ---- slice-43: the weighted ejector phase ----------------------------------
+# Jar ponder create.ponder.weighted_ejector.text_5: "If no valid Target was
+# selected, it will simply target the block directly in front"; text_6:
+# "Supply Rotational Force in order to charge it up"; text_7: "Items placed on
+# the ejector cause it to trigger". A driven ejector charges, launches its held
+# stack as an item entity into the cell in front, and an undriven control keeps
+# its stack at rest. The SELFTEST inversion lives here now: the ejected item.
+weighted_ejector_phase() {
+    echo "== slice-43 weighted ejector: charges from rotation, launches to front =="
+    setblock "8 100 98 create_reborn:creative_motor[facing=east,speed=stop]"
+    setblock "9 100 98 create_reborn:shaft[axis=x,speed=stop]"
+    setblock "10 100 98 create_reborn:weighted_ejector[facing=east,speed=stop]"
+    setblock "13 100 98 create_reborn:weighted_ejector[facing=east,speed=stop]"
+    ctl command "execute in minecraft:the_end run kill @e[type=item]" >/dev/null
+    ctl wait 60 >/dev/null
+    expect_state 9 100 98 'create_reborn:shaft[axis=x,speed=fwd]' "weighted ejector driver shaft fwd"
+    expect_state 10 100 98 'create_reborn:weighted_ejector[facing=east,speed=fwd' "driven weighted ejector from its back"
+    expect_state 13 100 98 'create_reborn:weighted_ejector[facing=east,speed=stop' "undriven weighted ejector control stopped"
+    reply=$(ask "crb_speed" "crb speed 10 100 98")
+    echo "crb ejector speed reply: '$reply'"
+    case "$reply" in
+        *"crb_speed create_reborn:weighted_ejector at 10 100 98 rpm=32 class=fwd"*) echo "OK readout weighted ejector" ;;
+        *) fail "expected exact weighted ejector readout rpm=32, got: '$reply'" ;;
+    esac
+    reply=$(ask "crb_ejector" "crb ejector 10 100 98")
+    echo "crb ejector charge reply: '$reply'"
+    case "$reply" in
+        *"charge=30"*) echo "OK driven ejector charged to 30" ;;
+        *) fail "expected the driven ejector charge=30, got: '$reply'" ;;
+    esac
+    # An item placed on the undriven control stays in its slot: no rotation,
+    # no charge, no launch.
+    hold "minecraft:andesite"
+    click_deployer 13 100 98
+    box=$(ctl container 13 100 98 2>&1)
+    echo "undriven control ejector container after insert: '$box'"
+    case "$box" in
+        *minecraft:andesite*) echo "OK the undriven control holds minecraft:andesite" ;;
+        *) fail "expected minecraft:andesite in the undriven control ejector, got: '$box'" ;;
+    esac
+    # The driven ejector is already at full charge, so placing an item on it
+    # triggers the launch on the very next tick (jar ponder text_7). Its
+    # pickup delay (40 ticks) leaves time to move the player away; otherwise
+    # (measured run 51695361789) the player at the click spot picks the
+    # ejected stack straight back up and the item entity vanishes.
+    hold "minecraft:andesite"
+    click_deployer 10 100 98
+    ctl command "execute in minecraft:the_end run tp @s 2.5 100.0 98.5" >/dev/null
+    ctl wait 90 >/dev/null
+    entities_raw=$(ctl entities 32 2>/dev/null)
+    echo "items near the ejector line: $(printf '%s' "$entities_raw" | jq -c '[.entities[]? | select(.kind == "item") | {item: .item.item, count: .item.count, pos: .pos}]' 2>/dev/null)"
+    ejected=$(printf '%s' "$entities_raw" | jq -r '
+        .entities[]? | select(.kind == "item")
+        | select(.item.item == "minecraft:andesite")
+        | select(.pos[0] >= 10.9 and .pos[0] <= 13.5)
+        | select(.pos[1] >= 99.5)
+        | select(.pos[2] >= 96.5 and .pos[2] <= 99.5)
+        | "\(.item.item) x\(.item.count) at \(.pos[0]),\(.pos[1]),\(.pos[2])"' 2>/dev/null)
+    echo "ejected item at the target cell: '$ejected'"
+    if [ "$SELFTEST" = 1 ]; then
+        echo "SELFTEST: expecting no ejected minecraft:andesite item entity at the target (inverted; must fail)"
+        case "$ejected" in
+            *minecraft:andesite*)
+                fail "expected no ejected minecraft:andesite item entity at the target cell (selftest, must fail), got: '$ejected'" ;;
+            *)
+                echo "the target cell was empty; continuing to the later phases" ;;
+        esac
+        return 0
+    fi
+    case "$ejected" in
+        *minecraft:andesite*) echo "OK the driven ejector launched minecraft:andesite to the cell in front" ;;
+        *) fail "expected an ejected minecraft:andesite item entity at the target cell, got: '$ejected'" ;;
+    esac
+    box=$(ctl container 10 100 98 2>&1)
+    echo "driven ejector container after launch: '$box'"
+    case "$box" in
+        *minecraft:andesite*) fail "the driven ejector kept its stack after launching: '$box'" ;;
+        *) echo "OK the driven ejector cleared its slot on launch" ;;
+    esac
+    box=$(ctl container 13 100 98 2>&1)
+    echo "undriven control ejector container after the wait: '$box'"
+    case "$box" in
+        *minecraft:andesite*) echo "OK the undriven control left its item at rest" ;;
+        *) fail "the undriven control ejected its item: '$box'" ;;
+    esac
+    reply=$(ask "crb_ejector" "crb ejector 13 100 98")
+    echo "crb ejector control charge reply: '$reply'"
+    case "$reply" in
+        *"charge=0"*) echo "OK the undriven control never charged" ;;
+        *) fail "expected charge=0 on the undriven control, got: '$reply'" ;;
+    esac
+    # The screenshot is part of this same default leg (owner ruling).
+    ctl command "execute in minecraft:the_end run tp @s 10.5 100.0 99.5" >/dev/null
+    ctl wait 5 >/dev/null
+    ctl look-at-block 10 100 98 >/dev/null 2>&1 || true
+    ctl wait 5 >/dev/null
+    ctl screenshot "$SHOT_DIR/weighted-ejector.png" >/dev/null 2>&1 || echo "screenshot command failed (parsed states above remain primary)"
+    if [ -f "$SHOT_DIR/weighted-ejector.png" ]; then
+        sha256sum "$SHOT_DIR/weighted-ejector.png"
+        echo "SHOT:$SHOT_DIR/weighted-ejector.png"
+    fi
+}
+
 
 # ---- slice-23: the deployer phase -----------------------------------------
 # The deployer is a terminal driven from its back along its facing axis; every
@@ -2606,13 +2713,14 @@ ctl command "execute in minecraft:the_end run fill -12 99 -6 24 99 99 minecraft:
 ctl wait 10 >/dev/null
 
 if [ "$SELFTEST" = 1 ]; then
-    # The inverted leg runs a subset of the phases: the depot phase carries the
-    # newest inverted assertion (the inserted stack's container read) and runs
+    # The inverted leg runs a subset of the phases: the weighted ejector phase
+    # carries the newest inverted assertion (the ejected item entity) and runs
     # first so it is the one exercised; the other phases keep their values
     # asserted for real as later guards. The default leg ran in this same world
     # first, so its leftover items are cleared and each phase resets its cells.
     ctl command "execute in minecraft:the_end run kill @e[type=item]" >/dev/null
     ctl wait 10 >/dev/null
+    weighted_ejector_phase
     depot_phase
     drill_phase
     mixer_phase
@@ -3663,6 +3771,8 @@ drill_phase
 
 depot_phase
 
+weighted_ejector_phase
+
 deployer_phase
 
 deployer_modes_phase
@@ -3715,5 +3825,5 @@ if [ -f "$SHOT_DIR/cog-mesh.png" ]; then
     echo "SHOT:$SHOT_DIR/cog-mesh.png"
 fi
 
-echo "PASS: create_reborn kinetic core + transforms + belt + water wheel + large cog + right-angle + encased + brass + encased-large + chain + sequenced + large water wheel + meters + hand crank (motor -> shafts -> meshed cog reversal, clutch stop/re-engage, gearshift rev differential, gearbox straight+corner rev, belt parallel offset-2 fwd + broken stop, flowing wheel drives + still control stop, large wheel 3x3 frame at half speed + still control stop, speedometer/stressometer read driven networks + disconnected gauge stop + capacity differentials motor 1024 / small wheel 256 / large wheel 512, plain-large mesh half-speed rev + plain-pair control, large-large right-angle rev + plain right-angle control stop, andesite+brass encased shafts fwd + casing readbacks + plain differentials, plain->andesite/brass encased-large mesh rpm=-16 + plain-large control, andesite+brass encased cog mesh rev rpm=-32 + plain-cog differential, metal girder state readbacks + shaft-class encased shaft fwd + two-pool jar drop + girder-on-shaft encasing interaction consumed once, plain chain drive fwd + powered chain gearshift doubled rpm, sequenced forward fwd + pulse reversed rev, shaft+wheel+large-wheel+cog+large-cog+alloy+chain-drive+speedometer+conversion recipe crafts, clutch+gearshift+gearbox recipe crafts + each crafted block placed on a motor line re-asserting clutch stop / gearshift rev / gearbox straight+corner rev, vertical_gearbox item + both gearbox conversions crafted with consumption, crafted hand crank placed + turned by use driving its shaft rpm=32 fwd + window decay back to stop + second use re-arming + un-used control crank stopped, fan push fwd + washing through water + unpowered fan control stopped, deployer item application + modes place/use(tool)/activate/harvest with the unpowered control, deployer filter: mismatched filter activates nothing + planks insert refused + matching axe admitted (click + hopper) and used + cleared filter places planks, deployer filter extraction: matching axe kept + hopper empty, non-matching axe pulled into the hopper, deployer overflow: non-matching hand ejected + hopper extracted + unfiltered control kept, deployer redstone: powered waits + unpowered strips + control strips, basin+press compacting: 2 flint + calcite + lava -> diorite with 900 mB left + press-less control empty, basin heat: magma-heated basin melts cobblestone into 50 mB lava + unheated control keeps its cobblestone and tank empty, blaze burner: a stick-fed burner reads heated + leaves the superheated row unrun and goes out after its fuel, a blaze cake superheats it and the row melts 50 mB lava, depot right-click insert + empty-hand take with the crafted depot recipe and untouched control, controls stopped)"
+echo "PASS: create_reborn kinetic core + transforms + belt + water wheel + large cog + right-angle + encased + brass + encased-large + chain + sequenced + large water wheel + meters + hand crank (motor -> shafts -> meshed cog reversal, clutch stop/re-engage, gearshift rev differential, gearbox straight+corner rev, belt parallel offset-2 fwd + broken stop, flowing wheel drives + still control stop, large wheel 3x3 frame at half speed + still control stop, speedometer/stressometer read driven networks + disconnected gauge stop + capacity differentials motor 1024 / small wheel 256 / large wheel 512, plain-large mesh half-speed rev + plain-pair control, large-large right-angle rev + plain right-angle control stop, andesite+brass encased shafts fwd + casing readbacks + plain differentials, plain->andesite/brass encased-large mesh rpm=-16 + plain-large control, andesite+brass encased cog mesh rev rpm=-32 + plain-cog differential, metal girder state readbacks + shaft-class encased shaft fwd + two-pool jar drop + girder-on-shaft encasing interaction consumed once, plain chain drive fwd + powered chain gearshift doubled rpm, sequenced forward fwd + pulse reversed rev, shaft+wheel+large-wheel+cog+large-cog+alloy+chain-drive+speedometer+conversion recipe crafts, clutch+gearshift+gearbox recipe crafts + each crafted block placed on a motor line re-asserting clutch stop / gearshift rev / gearbox straight+corner rev, vertical_gearbox item + both gearbox conversions crafted with consumption, crafted hand crank placed + turned by use driving its shaft rpm=32 fwd + window decay back to stop + second use re-arming + un-used control crank stopped, fan push fwd + washing through water + unpowered fan control stopped, deployer item application + modes place/use(tool)/activate/harvest with the unpowered control, deployer filter: mismatched filter activates nothing + planks insert refused + matching axe admitted (click + hopper) and used + cleared filter places planks, deployer filter extraction: matching axe kept + hopper empty, non-matching axe pulled into the hopper, deployer overflow: non-matching hand ejected + hopper extracted + unfiltered control kept, deployer redstone: powered waits + unpowered strips + control strips, basin+press compacting: 2 flint + calcite + lava -> diorite with 900 mB left + press-less control empty, basin heat: magma-heated basin melts cobblestone into 50 mB lava + unheated control keeps its cobblestone and tank empty, blaze burner: a stick-fed burner reads heated + leaves the superheated row unrun and goes out after its fuel, a blaze cake superheats it and the row melts 50 mB lava, depot right-click insert + empty-hand take with the crafted depot recipe and untouched control, weighted ejector charge=30 from rotation + launched minecraft:andesite item entity at the target cell + cleared slot + undriven control keeping its item at rest + crafted ejector recipe, controls stopped)"
 exit 0

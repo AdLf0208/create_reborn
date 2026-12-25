@@ -923,6 +923,25 @@ def main():
              ingredients=("create_reborn:andesite_alloy", "minecraft:iron_ingot"),
              replace=whisk_grid, hotbar=False)
 
+        # Slice 43: the weighted ejector, the jar's shaped "A"/"D"/"I"
+        # (c:plates/gold -> recorded minecraft:gold_ingot substitute,
+        # create:depot -> create_reborn:depot landed in 0.1.41, create:cogwheel).
+        run("give", "minecraft:gold_ingot", "1")
+        run("give", "create_reborn:depot", "1")
+        run("give", "create_reborn:cogwheel", "1")
+        wait(3)
+
+        def ejector_grid():
+            place("minecraft:gold_ingot", ["100"])
+            place("create_reborn:depot", ["103"])
+            place("create_reborn:cogwheel", ["106"])
+
+        ejector_grid()
+        take("create_reborn:weighted_ejector",
+             "gold_ingot + depot + cogwheel -> weighted_ejector",
+             ingredients=("minecraft:gold_ingot", "create_reborn:depot", "create_reborn:cogwheel"),
+             replace=ejector_grid, hotbar=False)
+
         # Slice 39: the mechanical mixer, the jar's shaped "S"/"C"/"I"
         # (cogwheel / andesite_casing / create:whisk). The slice-38
         # andesite_alloy substitute must no longer match: the same two cells

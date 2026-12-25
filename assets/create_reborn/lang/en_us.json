@@ -43,5 +43,6 @@
   "block.create_reborn.mechanical_drill": "Mechanical Drill",
   "block.create_reborn.deployer": "Deployer",
   "block.create_reborn.depot": "Depot",
+  "block.create_reborn.weighted_ejector": "Weighted Ejector",
   "itemGroup.create_reborn.main": "Create Reborn"
 }

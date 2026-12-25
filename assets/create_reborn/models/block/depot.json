@@ -16,12 +16,24 @@
         16
       ],
       "faces": {
-        "up": "top",
-        "down": "side",
-        "north": "side",
-        "south": "side",
-        "west": "side",
-        "east": "side"
+        "up": {
+          "texture": "top"
+        },
+        "down": {
+          "texture": "side"
+        },
+        "north": {
+          "texture": "side"
+        },
+        "south": {
+          "texture": "side"
+        },
+        "west": {
+          "texture": "side"
+        },
+        "east": {
+          "texture": "side"
+        }
       }
     },
     {
